@@ -1,4 +1,4 @@
-// unit3-week10 · Day 1 — Soft delete: take a snack off the menu without erasing it
+// unit3-week10 · Lesson 1 — Soft delete: take a snack off the menu without erasing it
 //
 // Week 9 ended on an honest problem: a snack that has ever been sold can't be removed (409), and
 // the only way through, cancelling its sales, erases history. Today's fix is not to delete at all:
@@ -429,7 +429,7 @@ export const day1: DayPlan = {
       missions: [
         {
           task:
-            "Pick one idea, or invent your own. Run any SQL in queries.sql first, and keep every checkpoint passing. Ideas: (1) a second flag,  special_only,  or a  note  column (VARCHAR) on snacks, shown on the menu page; (2) in setAvailable, print the change to the terminal with System.out.println(\"Snack \" + id + \" available: \" + change.available()); (3) GET /api/snacks?available=false is NOT safe on the public menu: say in notes.md who should be able to ask that, and why; (4) a page line on menu.html that says how many snacks are shown (it already does) and how many are off the menu (you will need the staff list on Wednesday); (5) harder: make placeOrder refuse a retired snack with ONE SELECT that reads name, price and available together, instead of getSnack plus a second SELECT.",
+            "Pick one idea, or invent your own. Run any SQL in queries.sql first, and keep every checkpoint passing. Ideas: (1) a second flag,  special_only,  or a  note  column (VARCHAR) on snacks, read through an endpoint and a small record of your own (for example GET /api/snacks/notes answering snack_id and note), never through Snack or /api/snacks: later lessons check that those answer exactly snack_id, name and price; (2) in setAvailable, print the change to the terminal with System.out.println(\"Snack \" + id + \" available: \" + change.available()); (3) GET /api/snacks?available=false is NOT safe on the public menu: say in notes.md who should be able to ask that, and why; (4) a page line on menu.html that says how many snacks are shown (it already does) and how many are off the menu (you will need the staff list in Lesson 3); (5) harder: make placeOrder refuse a retired snack with ONE SELECT that reads name, price and available together, instead of getSnack plus a second SELECT.",
           hint: "Ideas 1 and 5 change Java: restart after each edit. For 5, the new SELECT returns the three columns; use a small record or Snack plus a boolean.",
         },
         paste(
@@ -461,16 +461,16 @@ export const day1: DayPlan = {
     ],
   },
   practice: {
-    intro: "Exit ticket: type these into the turn-in box below.",
+    intro: "Exit ticket: write your answers to these in notes.md. You will paste them into the turn-in box at the end of the day, together with the exit ticket of Lesson 2.",
     steps: [
       "In your own words: what is a soft delete, and why is it the right answer to a snack that has been sold?",
       "Which six SELECTs build the menu, and which SELECTs did you leave alone on purpose (and why)?",
       "What did the first version of the filter get wrong, and how did you find out?",
       "Why is an order for a retired snack a 409 and not a 404?",
       "What would have happened to the menu with an UPDATE that had no WHERE?",
-      "What surprised you or broke today, and why it happened.",
+      "What surprised you or broke in this lesson, and why it happened.",
       "One question you still have.",
     ],
-    note: "A snack can leave the menu and keep its history. Part 2 puts the button on the edit page; tomorrow the pages stop copying each other.",
+    note: "A snack can leave the menu and keep its history. Part 2 put the button on the edit page; in the next lesson the pages stop copying each other.",
   },
 };

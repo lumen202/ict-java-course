@@ -4,6 +4,7 @@ import { weeks } from "./index";
 import type { CanteenSeedOrder, DayPlan, JsonCheck, JsonCheckTask, Week } from "./types";
 import { CANTEEN_API_JS } from "@/lib/game/canteenApi";
 import { firstJsonFailure, parsePasted } from "@/lib/game/jsonChecks";
+import { dayLessons } from "@/lib/lesson-steps";
 
 /**
  * Structural checks over the whole authored corpus — the defects that are
@@ -23,7 +24,8 @@ type Block = { kind?: string; id?: string; [k: string]: unknown };
 
 /** Every id-bearing block on a day, in render order. */
 function blocks(day: DayPlan): Block[] {
-  const all = [day.warmupGame, day.warmup, ...(day.activities ?? []), day.game] as unknown as (
+  // A day's second lesson shares its turn-in boxes, so its blocks count as the day's own.
+  const all = dayLessons(day).flatMap((l) => [l.warmupGame, l.warmup, ...(l.activities ?? []), l.game]) as unknown as (
     | Block
     | undefined
   )[];

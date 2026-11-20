@@ -1,4 +1,4 @@
-// unit3-week10 · Day 2, Part 2 — "the orders board, the add page and the order form on api.js"
+// unit3-week10 · Lesson 2, Part 2 — "the orders board, the add page and the order form on api.js"
 //
 // Part 1 moved the edit page and the special page. Part 2 moves the other THREE pages that WRITE:
 // orders.js (Change, Cancel, the list, the find box), add-snack.js and order.js (the order form: it POSTs /api/orders, so it
@@ -81,7 +81,7 @@ export const day2Part2: DayGame[] = [
         ),
       ),
       mission(
-        "The order form, where Monday's 409 shows. In order.html the last lines of the body become:\n\n" +
+        "The order form, where Lesson 1's 409 shows. In order.html the last lines of the body become:\n\n" +
           ORDER_SCRIPT_TAGS +
           "\n\nIn order.js REPLACE two blocks and leave the rest (the plus and minus buttons, the total, the receipt) alone. The loader that fills the drop-down:\n\n" +
           ORDER_OPTIONS_FETCH +
@@ -203,7 +203,7 @@ export const day2Part2: DayGame[] = [
           { path: "refused_receipt", contains: "is not available", message: "An order for a snack that is off the menu should put the app's sentence on the receipt: Sorry: Snack N is not available. Does the .catch write  `Sorry: ${error.message}`  into the receipt, and does a last .then show the receipt?" },
           { path: "script_has_no_fetch", equals: true, message: "order.js still contains  fetch(  somewhere: the loader and the submit both go through apiGet and apiSend." },
           { path: "loads_api_js_first", equals: true, message: "order.html should load api.js before order.js." },
-          { path: "cleaned_up", equals: true, message: "The line couldn't remove its snack again; remove  Check …  with the cleanup statements from Monday's checkpoint." },
+          { path: "cleaned_up", equals: true, message: "The line couldn't remove its snack again; remove  Check …  with the cleanup statements from Lesson 1's checkpoint." },
         ],
         hint: "The submit call is apiSend(\"POST\", \"/api/orders\", order).then(write the receipt).catch(write Sorry:).then(show the receipt).",
         solution: ORDER_JS_API,

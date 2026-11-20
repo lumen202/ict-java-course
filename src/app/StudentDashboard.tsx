@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { weeks } from "@/lib/content";
+import { dayVideos } from "@/lib/lesson-steps";
 import { WeekDoneBadge } from "@/components/WeekProgress";
 import { getCourseState, currentLesson, isWeekOpen } from "@/lib/release";
 import { currentStreak, dayKey } from "@/lib/streak";
@@ -71,10 +72,12 @@ export async function StudentDashboard({ user }: { user: CurrentUser }) {
                   {lesson.day.focus}
                 </p>
                 <p className="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                  {lesson.day.videos.length === 0
+                  {dayVideos(lesson.day).length === 0
                     ? "No new video today — practice and catch up."
-                    : `${lesson.day.videos.length} short video${
-                        lesson.day.videos.length > 1 ? "s" : ""
+                    : `${lesson.day.secondLesson ? "Two lessons today · " : ""}${
+                        dayVideos(lesson.day).length
+                      } short video${
+                        dayVideos(lesson.day).length > 1 ? "s" : ""
                       }, hands-on activities, then turn in your work.`}
                 </p>
               </div>

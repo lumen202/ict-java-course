@@ -2,8 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { weeks, getWeek } from "@/lib/content";
-import type { DayActivity, DayGame, Practice } from "@/lib/content/types";
+import type { DayActivity, DayGame, DayPlan, Practice } from "@/lib/content/types";
 import {
+  dayLessons,
+  dayVideos,
+  lessonHasActivities,
   daySteps,
   stepItem,
   stepIsManual,
@@ -213,9 +216,13 @@ export default async function WeekPage({ params, searchParams }: PageProps<"/wee
         );
       case "closing":
         return (
-          <div className={day.videos.length > 0 ? "card p-4" : "card-accent p-4"}>
+          <div className={s.hasVideos ? "card p-4" : "card-accent p-4"}>
             <p className="text-sm font-semibold">
-              {day.videos.length > 0 ? "🏁 To finish the day" : "✍️ Today's work"}
+              {day.secondLesson
+                ? `🏁 To finish ${s.lessonLabel}`
+                : s.hasVideos
+                  ? "🏁 To finish the day"
+                  : "✍️ Today's work"}
             </p>
             <PracticeContent practice={s.practice} />
           </div>
@@ -227,6 +234,7 @@ export default async function WeekPage({ params, searchParams }: PageProps<"/wee
             <p className="mt-1 mb-4 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
               This is the part that makes today count: your queries, your answers,
               your questions — in your own words.
+              {day.secondLesson ? " This one box takes the exit tickets of both lessons." : ""}
             </p>
             <SubmissionForm
               weekSlug={week.slug}
@@ -474,7 +482,7 @@ function PracticeContent({ practice }: { practice: Practice }) {
       )}
       <ol className="mt-2 list-decimal pl-5 space-y-1.5 text-sm leading-relaxed marker:font-semibold marker:text-emerald-600 dark:marker:text-emerald-400">
         {practice.steps.map((s) => (
-          <li key={s}>{s}</li>
+          <li key={s} className="whitespace-pre-wrap break-words">{s}</li>
         ))}
       </ol>
       {practice.note && (
@@ -498,7 +506,7 @@ function ActivityCard({
       <p className="text-sm font-semibold">{activity.title}</p>
       <ol className="mt-2.5 list-decimal pl-5 space-y-2 text-sm leading-relaxed marker:font-semibold marker:text-sky-600 dark:marker:text-sky-400">
         {activity.steps.map((s) => (
-          <li key={s}>{s}</li>
+          <li key={s} className="whitespace-pre-wrap break-words">{s}</li>
         ))}
       </ol>
       {activity.tip && (
@@ -521,24 +529,20 @@ function ActivityCard({
 }
 
 /** Hero subtitle: what this day holds beyond the videos. */
-function daySubtitle(day: {
-  videos: { length: string }[];
-  warmup?: unknown;
-  warmupGame?: unknown;
-  game?: unknown;
-  activities?: unknown[];
-}): string {
-  const hasActivities =
-    Boolean(day.warmup) ||
-    Boolean(day.warmupGame) ||
-    Boolean(day.game) ||
-    (day.activities?.length ?? 0) > 0;
-  if (day.videos.length === 0)
-    return hasActivities
-      ? "No video today — activities and practice only."
-      : "No video today — practice only.";
-  if (!hasActivities) return `${totalMinutes(day.videos)} min of video, then the practice below.`;
-  return `${totalMinutes(day.videos)} min of video plus games and hands-on work — each step unlocks the next.`;
+function daySubtitle(day: DayPlan): string {
+  const videos = dayVideos(day);
+  const hasActivities = dayLessons(day).some(lessonHasActivities);
+  const two = Boolean(day.secondLesson);
+  const lead = two ? "Two lessons today · " : "";
+  if (videos.length === 0)
+    return two
+      ? "Two lessons today · no video — activities and practice only."
+      : hasActivities
+        ? "No video today — activities and practice only."
+        : "No video today — practice only.";
+  if (!hasActivities)
+    return `${lead}${totalMinutes(videos)} min of video, then the practice below.`;
+  return `${lead}${totalMinutes(videos)} min of video plus games and hands-on work — each step unlocks the next.`;
 }
 
 /** Sum "mm:ss" video lengths, rounded up to whole minutes. */

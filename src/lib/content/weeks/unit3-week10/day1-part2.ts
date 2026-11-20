@@ -1,10 +1,10 @@
-// unit3-week10 · Day 1, Part 2 — "a button that takes a snack off the menu"
+// unit3-week10 · Lesson 1, Part 2 — "a button that takes a snack off the menu"
 //
 // Part 1 gave the app PUT and GET /api/snacks/{id}/available. Part 2 gives staff the button, on the
 // page they already have: edit-snack.html. The label comes from the snack's state ("Take off the
 // menu" while it is on the menu, "Put back on the menu" while it is off), the click sends the
 // opposite of the state the page last read, and the page asks again afterwards (showAvailability()).
-// The page is still a staff page: nothing public links to it (Wednesday's dashboard is the way in).
+// The page is still a staff page: nothing public links to it (Lesson 3's dashboard is the way in).
 // Observed in headless Chrome on a real build: on ?id=90 the label starts "Take off the menu", a click
 // writes "Snack 90 is taken off the menu." and the label becomes "Put back on the menu", the menu no
 // longer lists Kutsinta; a second click puts it back and the label returns.

@@ -131,7 +131,7 @@ export function Quest({
 
           {playing && mission && (
             <div>
-              <p className="text-sm font-medium leading-relaxed">{mission.task}</p>
+              <p className="text-sm font-medium leading-relaxed whitespace-pre-wrap break-words">{mission.task}</p>
               {mission.code && (
                 <pre className="mt-2 overflow-x-auto rounded-xl bg-zinc-900/[0.06] dark:bg-white/10 p-3 font-mono text-xs whitespace-pre-wrap break-words">
                   {mission.code}
@@ -168,7 +168,7 @@ export function Quest({
               {phase === "mission" && mission.hint && (
                 <div className="mt-3">
                   {hintOpen || wrong.size > 0 ? (
-                    <p className="text-sm leading-relaxed">
+                    <p className="text-sm leading-relaxed whitespace-pre-wrap break-words">
                       💡 <span className="font-medium">Hint:</span> {mission.hint}
                     </p>
                   ) : (

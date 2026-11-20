@@ -38,7 +38,7 @@ const bare = (command: string) => {
   return command.slice(0, -COPY.length);
 };
 
-// ---- Day 1: the available flag ------------------------------------------------
+// ---- Lesson 1: the available flag ------------------------------------------------
 
 /**
  * Adds a snack, takes it off the menu with PUT, and looks at the plain menu and at the snack by its number; puts it back and removes
@@ -101,7 +101,7 @@ export const HISTORY_SURVIVES =
   `.then(r => { out.put_back = r.status === 200; return fetch("/api/special"); }).then(r => r.json()).then(now => { out.special_untouched = now.special_price === priceBefore; return out.special_untouched ? 0 : send("PUT", "/api/special", { special_price: priceBefore }); }).then(() => JSON.stringify(out)); })` +
   `.catch(e => putBack().then(() => JSON.stringify({ error: String(e), put_back: true }))); })()${COPY}`;
 
-/** Day 1, Part 2: on edit-snack.html?id=90 the new button takes Kutsinta off the menu and puts it back; it ends on the menu. */
+/** Lesson 1, Part 2: on edit-snack.html?id=90 the new button takes Kutsinta off the menu and puts it back; it ends on the menu. */
 export const EDIT_AVAILABILITY_PAGE_COMMAND =
   `(() => { const button = document.getElementById("availability"); if (!button) { return Promise.resolve(JSON.stringify({ has_button: false })); } ${WAIT} ${SEND}` +
   ` const out = { has_button: true }; const menuHas = () => fetch("/api/snacks").then(r => r.json()).then(list => list.some(s => s.snack_id === 90));` +
@@ -109,7 +109,7 @@ export const EDIT_AVAILABILITY_PAGE_COMMAND =
   `.then(has => { out.kutsinta_off_menu = !has; button.click(); return wait(1500); }).then(() => { out.label_after_second_click = button.textContent; return menuHas(); })` +
   `.then(has => { out.kutsinta_back_on_menu = has; return send("PUT", "/api/snacks/90/available", { available: true }); }).then(() => JSON.stringify(out)); })()${COPY}`;
 
-// ---- Day 2: api.js -------------------------------------------------------------
+// ---- Lesson 2: api.js -------------------------------------------------------------
 
 /**
  * Run on a page that loads api.js. Calls apiGet and apiSend directly: a good GET resolves with the data, a DELETE answered 204
@@ -136,15 +136,15 @@ const HTML_FACTS = (script: string) =>
 const withScriptFacts = (inner: string, script: string) =>
   `(() => Promise.all([${SCRIPT_FACTS(script)}, ${HTML_FACTS(script)}]).then(([a, b]) => ${inner}.then(text => JSON.stringify({ ...JSON.parse(text), ...a, ...b }))))()${COPY}`;
 
-/** Day 2: Week 9's edit-page check, plus: edit-snack.js has no fetch( left and the page loads api.js first. */
+/** Lesson 2: Week 9's edit-page check, plus: edit-snack.js has no fetch( left and the page loads api.js first. */
 export const EDIT_PAGE_API_COMMAND = withScriptFacts(bare(EDIT_PAGE_COMMAND), "edit-snack.js");
-/** Day 2: Week 9's special-page check, plus the same two facts for special.js. */
+/** Lesson 2: Week 9's special-page check, plus the same two facts for special.js. */
 export const SPECIAL_PAGE_API_COMMAND = withScriptFacts(bare(SPECIAL_PAGE_COMMAND), "special.js");
-/** Day 2, Part 2: Week 9's board checks (Change, then Cancel), plus the facts for orders.js. */
+/** Lesson 2, Part 2: Week 9's board checks (Change, then Cancel), plus the facts for orders.js. */
 export const BOARD_EDIT_API_COMMAND = withScriptFacts(bare(BOARD_EDIT_COMMAND), "orders.js");
 export const BOARD_CANCEL_API_COMMAND = withScriptFacts(bare(BOARD_CANCEL_COMMAND), "orders.js");
 
-/** Day 2, Part 2: on add-snack.html the form adds a snack (checked in MySQL), the same number again is refused in the app's words, and the snack is removed. */
+/** Lesson 2, Part 2: on add-snack.html the form adds a snack (checked in MySQL), the same number again is refused in the app's words, and the snack is removed. */
 export const ADD_PAGE_COMMAND =
   `(() => { const form = document.getElementById("snack-form"); if (!form) { return Promise.resolve(JSON.stringify({ on_add_page: false })); } ${WAIT} ${RANDOM_ID}` +
   ` const result = document.getElementById("result"); const fill = () => { document.getElementById("snack-id").value = id; document.getElementById("snack-name").value = "Check " + id; document.getElementById("snack-price").value = 11; form.requestSubmit(); };` +
@@ -153,7 +153,7 @@ export const ADD_PAGE_COMMAND =
   `.then(del => { out.cleaned_up = del.status === 204; return JSON.stringify(out); }); }); })()${COPY}`;
 
 /**
- * Day 2, Part 2: on order.html the form places an order through the page (the receipt names it, then the line cancels it), and an order
+ * Lesson 2, Part 2: on order.html the form places an order through the page (the receipt names it, then the line cancels it), and an order
  * for a snack that is off the menu is refused with the app's sentence on the receipt (the snack is made, retired and its option is added to
  * the drop-down after the page loaded, then the snack is removed). Plus: order.js has no fetch( left and api.js loads first.
  */
@@ -165,7 +165,7 @@ export const ORDER_PAGE_API_COMMAND =
   `.then(del => { out.order_cancelled = !!del && del.status === 204; return send("POST", "/api/snacks", { snack_id: id, name: "Check " + id, price: 6 }); }).then(() => send("PUT", "/api/snacks/" + id + "/available", { available: false })).then(() => order(id, 1))` +
   `.then(text => { out.refused_receipt = text; return fetch("/api/snacks/" + id, { method: "DELETE" }); }).then(del => { out.cleaned_up = del.status === 204; return JSON.stringify(out); }); }); })()${COPY}`;
 
-// ---- Day 3: the staff list -------------------------------------------------------
+// ---- Lesson 3: the staff list -------------------------------------------------------
 
 /**
  * Adds a snack and takes it off the menu. The staff list must still show it, with available false; the public menu must not; the
@@ -180,7 +180,7 @@ export const STAFF_LIST_ROUNDTRIP =
 export const STAFF_LIST_SUPERSET =
   `(() => { ${GETJ} return Promise.all([getj("/api/staff/snacks"), getj("/api/snacks")]).then(([staff, menu]) => JSON.stringify({ staff_is_array: Array.isArray(staff), staff_has_every_menu_snack: Array.isArray(staff) && Array.isArray(menu) && menu.every(m => staff.some(s => s.snack_id === m.snack_id && s.name === m.name && s.price === m.price)), staff_marks_menu_snacks_available: Array.isArray(staff) && Array.isArray(menu) && menu.every(m => staff.find(s => s.snack_id === m.snack_id).available === true), staff_at_least_as_long: Array.isArray(staff) && staff.length >= menu.length })); })()${COPY}`;
 
-/** Day 3, Part 2: on staff.html (also reads the public pages: none may link to it): the table matches the staff list; Add adds a row; Take off / Put back change it; Remove removes it. Ends clean. */
+/** Lesson 3, Part 2: on staff.html (also reads the public pages: none may link to it): the table matches the staff list; Add adds a row; Take off / Put back change it; Remove removes it. Ends clean. */
 export const STAFF_PAGE_COMMAND =
   `(() => { const form = document.getElementById("add-form"); if (!form) { return Promise.resolve(JSON.stringify({ on_staff_page: false })); } ${WAIT} ${RANDOM_ID} window.confirm = () => true;` +
   ` const rowOf = n => [...document.querySelectorAll("#snack-rows tr")].find(tr => tr.cells[0] && tr.cells[0].textContent === String(n)); const press = (n, label) => { const row = rowOf(n); const b = row && [...row.querySelectorAll("button")].find(x => x.textContent.startsWith(label)); if (b) { b.click(); } return !!b; };` +
@@ -191,17 +191,17 @@ export const STAFF_PAGE_COMMAND =
   `.then(() => fetch("/api/snacks")).then(r => r.json()).then(menu => { out.back_on_menu = menu.some(s => s.snack_id === id); press(id, "Remove"); return wait(1500); })` +
   `.then(() => fetch("/api/snacks/" + id)).then(r => { out.removed_in_mysql = r.status === 404; out.row_gone = !rowOf(id); out.remove_message = document.getElementById("message").textContent; return JSON.stringify(out); }); })()${COPY}`;
 
-/** Day 3, Part 2: on staff.html, Remove on Kutsinta is refused in the app's own words and Kutsinta's row stays. Does nothing if Kutsinta has no sale. */
+/** Lesson 3, Part 2: on staff.html, Remove on Kutsinta is refused in the app's own words and Kutsinta's row stays. Does nothing if Kutsinta has no sale. */
 export const STAFF_PAGE_WALL_COMMAND =
   `(() => { if (!document.getElementById("add-form")) { return Promise.resolve(JSON.stringify({ on_staff_page: false })); } ${WAIT} ${SEND} window.confirm = () => true;` +
   ` return fetch("/api/sales").then(r => r.json()).then(sales => { if (!Array.isArray(sales) || !sales.some(s => s.snack_id === 90)) { return JSON.stringify({ on_staff_page: true, has_sales: false }); }` +
   ` const row = [...document.querySelectorAll("#snack-rows tr")].find(tr => tr.cells[0] && tr.cells[0].textContent === "90"); const button = row && [...row.querySelectorAll("button")].find(x => x.textContent === "Remove"); if (!button) { return JSON.stringify({ on_staff_page: true, has_sales: true, has_remove_button: false }); }` +
   ` button.click(); return wait(1500).then(() => fetch("/api/snacks")).then(r => r.json()).then(menu => { const still = Array.isArray(menu) && menu.some(s => s.snack_id === 90); return (still ? Promise.resolve() : send("PUT", "/api/snacks/90/available", { available: true })).then(() => JSON.stringify({ on_staff_page: true, has_sales: true, has_remove_button: true, message_on_page: document.getElementById("message").textContent, still_on_menu: still, row_still_there: [...document.querySelectorAll("#snack-rows tr")].some(tr => tr.cells[0].textContent === "90") })); }); }); })()${COPY}`;
 
-// ---- Day 4: the repositories -----------------------------------------------------
+// ---- Lesson 4: the repositories -----------------------------------------------------
 
 /**
- * The same questions as before the split. Every request below; each answer is compared with what the finished Day 3 app answers, and
+ * The same questions as before the split. Every request below; each answer is compared with what the finished Lesson 3 app answers, and
  * the mismatches are listed by name. Everything it changes it puts back (a snack numbered 20000 or more is made and removed).
  */
 export const SPLIT_BATTERY =
@@ -219,27 +219,27 @@ export const SPLIT_BATTERY =
   `.then(([summary, staff, info, special]) => { expect("summary keys", typeof summary.total_orders === "number" && typeof summary.total_sales === "number"); expect("staff list", Array.isArray(staff) && staff.every(s => typeof s.available === "boolean")); expect("info keys", Object.keys(info).join(",") === "name,opens,closes"); expect("special answers 200 or 404", special.status === 200 || special.status === 404);` +
   ` out.everything_same = out.mismatches.length === 0; return JSON.stringify(out); }); })()${COPY}`;
 
-/** Day 4: Week 9's checkpoint lines are written once, in Week 9; the labs tell the student to run them again. Re-exported so the tests can see them. */
+/** Lesson 4: Week 9's checkpoint lines are written once, in Week 9; the labs tell the student to run them again. Re-exported so the tests can see them. */
 export { PUT_ORDER_ROUNDTRIP, SNACK_LIFECYCLE, SNACK_WALL, KUTSINTA_STAYS, CANCEL_ROUNDTRIP };
 
-/** Day 4, Part 2: on staff.html the summary line shows the app's own numbers, and Refresh follows an order placed elsewhere (then cancelled). */
+/** Lesson 4, Part 2: on staff.html the summary line shows the app's own numbers, and Refresh follows an order placed elsewhere (then cancelled). */
 export const STAFF_SUMMARY_PAGE_COMMAND =
   `(() => { const line = document.getElementById("summary"); const refresh = document.getElementById("refresh"); if (!line || !refresh) { return Promise.resolve(JSON.stringify({ has_summary: false })); } ${WAIT} ${SEND} ${GETJ}` +
   ` const out = { has_summary: true }; const sentence = s => s.total_orders + " orders · ₱" + s.total_sales + " in sales"; return wait(1000).then(() => getj("/api/summary")).then(s => { out.line_matches_app = line.textContent === sentence(s); return send("POST", "/api/orders", { snack_id: 90, qty: 1 }); })` +
   `.then(r => r.json()).then(order => { refresh.click(); return wait(1500).then(() => getj("/api/summary")).then(s => { out.line_follows_refresh = line.textContent === sentence(s); return fetch("/api/orders/" + order.order_id, { method: "DELETE" }); }); })` +
   `.then(r => { out.cleaned_up = r.status === 204; return JSON.stringify(out); }); })()${COPY}`;
 
-// ---- Day 5: no hard-coded data ---------------------------------------------------
+// ---- Lesson 5: no hard-coded data ---------------------------------------------------
 
-/** Day 5: with the ledger's canteen_info row changed (the lab runs the UPDATE first), /api/info shows the new closing time. */
+/** Lesson 5: with the ledger's canteen_info row changed (the lab runs the UPDATE first), /api/info shows the new closing time. */
 export const INFO_ADDRESS = "localhost:8080/api/info";
-/** Day 5, Part 2: on index.html the hours line is what /api/info says, and index.js has no fetch( left. */
+/** Lesson 5, Part 2: on index.html the hours line is what /api/info says, and index.js has no fetch( left. */
 export const INDEX_PAGE_COMMAND =
   `(() => { const line = document.getElementById("hours"); if (!line) { return Promise.resolve(JSON.stringify({ has_hours_line: false })); } ${WAIT} ${GETJ}` +
   ` return Promise.all([${SCRIPT_FACTS("index.js")}, ${HTML_FACTS("index.js")}, wait(1000).then(() => getj("/api/info")), getj("/api/special").catch(() => null)]).then(([a, b, info, special]) => JSON.stringify({ has_hours_line: true, ...a, ...b, hours_say_what_info_says: line.textContent === info.name + ": open " + info.opens + " to " + info.closes, special_line_ok: document.getElementById("special").textContent.includes("Today's special") || document.getElementById("special").textContent === "No special today." })); })()${COPY}`;
 
 /**
- * Day 5, Part 2, the whole site: every page loads, and the seven pages that write or show data that changes are on api.js (no fetch( in
+ * Lesson 5, Part 2, the whole site: every page loads, and the seven pages that write or show data that changes are on api.js (no fetch( in
  * their own script, api.js loaded first), and no public page links to staff.html. Run on any page.
  */
 export const WHOLE_SITE_COMMAND =
@@ -248,14 +248,14 @@ export const WHOLE_SITE_COMMAND =
   ` const script = x => fetch("/" + x.p + ".js").then(r => r.text()).then(src => ({ p: x.p, no_fetch: !/fetch\\(/.test(src), api_first: x.html.indexOf('src="api.js"') !== -1 && x.html.indexOf('src="api.js"') < x.html.indexOf('src="' + x.p + '.js"') }));` +
   ` return Promise.all(pages.map(read)).then(list => Promise.all(list.filter(x => onApi.includes(x.p)).map(script)).then(scripts => JSON.stringify({ pages_loaded: list.filter(x => x.ok).length, pages_expected: pages.length, all_pages_load: list.every(x => x.ok), pages_still_on_fetch: scripts.filter(s => !s.no_fetch).map(s => s.p), pages_not_loading_api_js_first: scripts.filter(s => !s.api_first).map(s => s.p), all_on_api_js: scripts.length === onApi.length && scripts.every(s => s.no_fetch && s.api_first), public_pages_link_to_staff: list.filter(x => ["index", "menu", "order"].includes(x.p) && x.html.includes("staff.html")).map(x => x.p) }))); })()${COPY}`;
 
-/** Day 5, hand-in: a snack with the student's own number goes through add, order, take off (menu, refused order, board still showing the old order), put back. */
+/** Lesson 5, hand-in: a snack with the student's own number goes through add, order, take off (menu, refused order, board still showing the old order), put back. */
 export const HANDIN_COMMAND = (snackNumber: number | string) =>
   `(() => { ${SEND} ${GETJ} const id = ${snackNumber}; const out = {}; return getj("/api/snacks/" + id).then(s => { out.snack_name = s.name; return getj("/api/orders"); })` +
   `.then(orders => { out.has_an_order_for_it = orders.some(o => o.snack_id === id); return send("PUT", "/api/snacks/" + id + "/available", { available: false }); })` +
   `.then(() => Promise.all([getj("/api/snacks"), send("POST", "/api/orders", { snack_id: id, qty: 1 }), getj("/api/orders"), getj("/api/staff/snacks")])).then(([menu, refused, orders, staff]) => { out.off_the_menu = !menu.some(s => s.snack_id === id); out.new_order_refused_status = refused.status; out.board_still_shows_old_order = orders.some(o => o.snack_id === id); out.dashboard_still_lists_it = staff.some(s => s.snack_id === id && s.available === false); return refused.status === 201 ? refused.json().then(o => fetch("/api/orders/" + o.order_id, { method: "DELETE" })) : Promise.resolve(); }).then(() => send("PUT", "/api/snacks/" + id + "/available", { available: true }))` +
   `.then(() => getj("/api/snacks")).then(menu => { out.back_on_menu = menu.some(s => s.snack_id === id); return JSON.stringify(out); }); })()${COPY}`;
 
-/** Day 5: what /api/info answers, as a status and its keys (a 404 has a message, not hours). */
+/** Lesson 5: what /api/info answers, as a status and its keys (a 404 has a message, not hours). */
 export const INFO_STATUS_COMMAND =
   `fetch("/api/info").then(r => r.text().then(t => JSON.stringify({ status: r.status, ...JSON.parse(t) })))${COPY}`;
 

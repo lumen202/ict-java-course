@@ -123,7 +123,7 @@ export function WorkbenchSim({
                 <p className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
                   Your mission
                 </p>
-                <p className="mt-1 text-sm font-medium leading-relaxed">{step.task}</p>
+                <p className="mt-1 text-sm font-medium leading-relaxed whitespace-pre-wrap break-words">{step.task}</p>
               </div>
 
               {/* The fake Workbench window */}

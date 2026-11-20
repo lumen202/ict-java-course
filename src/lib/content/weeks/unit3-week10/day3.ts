@@ -1,4 +1,4 @@
-// unit3-week10 · Day 3 — The staff list: a second endpoint for people who must see everything
+// unit3-week10 · Lesson 3 — The staff list: a second endpoint for people who must see everything
 //
 // The public menu now hides retired snacks, so staff need a list that doesn't. Today's Java adds
 // GET /api/staff/snacks: every snack, with an `available` flag, through its OWN record
@@ -40,7 +40,7 @@ export const day3: DayPlan = {
     kind: "quest",
     id: "warmup-two-lists",
     title: "🧾 Warm-up: who sees what?",
-    intro: "Since Monday the menu hides retired snacks. The people who run the canteen can't work from that list.",
+    intro: "Since Lesson 1 the menu hides retired snacks. The people who run the canteen can't work from that list.",
     missions: [
       mission(
         "A staff member wants to put a retired snack back on the menu. She opens the edit page for it (that works: GET /api/snacks/{id} isn't filtered) but how does she FIND it, if no list shows it?",
@@ -105,7 +105,7 @@ export const day3: DayPlan = {
             "\n\n" +
             SQL_RETIRE_PRACTICE +
             "\n\nOpen localhost:8080/api/snacks: Practice isn't there. Open localhost:8080/api/snacks/8000: it is.",
-          "The menu hides it; the single lookup doesn't. That is Monday's design, and the reason today's list is needed.",
+          "The menu hides it; the single lookup doesn't. That is Lesson 1's design, and the reason this lesson's list is needed.",
           mc(
             "Which address shows the retired snack today?",
             "Only the one that asks for it by number; no list shows it yet",
@@ -178,7 +178,7 @@ export const day3: DayPlan = {
       intro:
         "Each task runs one line in the console of a page of YOUR app (localhost:8080). They make their own snack, named Check and a number, and remove it again. If a line leaves one behind, remove it with  " +
         SQL_CLEAN_CHECKS +
-        "  Monday's app has no staff list, so it cannot pass.",
+        "  Lesson 1's app has no staff list, so it cannot pass.",
       tasks: [
         {
           goal: "Open localhost:8080/menu.html, press F12 → Console, and run this line. It adds a snack, takes it off the menu, and asks the staff list, the public menu and the snack by its number. It also checks the menu's keys are unchanged. Paste what it copies.",
@@ -317,20 +317,20 @@ export const day3: DayPlan = {
       bq("What keys does one snack have in /api/snacks now?", "snack_id, name, price", ["snack_id, name, price, available", "name, price"], "Unchanged: the checkpoint reads the keys."),
       bq("Is an unlinked page protected?", "No: it is not advertised, but anyone who knows the address can open it", ["Yes: browsers hide it", "Yes: the app checks"], "Be honest about what you have."),
       bq("After a Take off click, why does the page call loadSnacks() again?", "The table shows what was last fetched; the truth has to be asked for", ["Because Spring requires it", "To restart the app"], "A rule from Week 9 that every write follows."),
-      bq("Remove on Kutsinta writes Sorry: Snack 90 is used by a sale or a special. Is that a bug?", "No: it is the foreign key's wall, and Take off the menu is the way round", ["Yes: Remove should always work", "Yes: the message is too long"], "Thursday's 409, on a button."),
+      bq("Remove on Kutsinta writes Sorry: Snack 90 is used by a sale or a special. Is that a bug?", "No: it is the foreign key's wall, and Take off the menu is the way round", ["Yes: Remove should always work", "Yes: the message is too long"], "Week 9's Thursday 409, on a button."),
       bq("A record field is named isAvailable. What key does the JSON have?", "isAvailable: the key is the field's name", ["available", "is_available"], "A page that reads snack.available finds nothing."),
-      bq("The Edit link on each row goes to:", "edit-snack.html?id=N, with the row's number", ["edit-snack.html", "/api/snacks/N"], "The page you built on Monday is the other half of the dashboard."),
+      bq("The Edit link on each row goes to:", "edit-snack.html?id=N, with the row's number", ["edit-snack.html", "/api/snacks/N"], "The page you built in Lesson 1 is the other half of the dashboard."),
     ],
   },
   practice: {
-    intro: "Exit ticket: type these into the turn-in box below.",
+    intro: "Exit ticket: write your answers to these in notes.md. You will paste them into the turn-in box at the end of the day, together with the exit ticket of Lesson 4.",
     steps: [
       "In your own words: why does the staff page need a list the menu can't give, and what did you build to give it?",
       "Why is the address /api/staff/snacks and not /api/snacks/staff? What did you see when you opened the second one?",
       "Why a second record, StaffSnack, and what does that protect?",
       "What does the staff page do after every write, and why?",
       "Who can open the staff page today, and what would a real shop need?",
-      "What surprised you or broke today, and why it happened.",
+      "What surprised you or broke in this lesson, and why it happened.",
       "One question you still have.",
     ],
     note: "Staff can see every snack. Part 2 puts them on one page with the buttons you already have, all through api.js.",

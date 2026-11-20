@@ -1,4 +1,11 @@
-import type { DayActivity, DayGame, DayPlan, Practice, VideoAssignment } from "@/lib/content/types";
+import type {
+  DayActivity,
+  DayGame,
+  DayPlan,
+  LessonPlan,
+  Practice,
+  VideoAssignment,
+} from "@/lib/content/types";
 
 // The ordered steps of one lesson day, derived from the day's content.
 //
@@ -16,7 +23,7 @@ export type LessonStep = { key: string; title: string; optional?: boolean } & (
   | { kind: "game"; game: DayGame }
   | { kind: "activity"; activity: DayActivity }
   | { kind: "video"; video: VideoAssignment; index: number; isLast: boolean }
-  | { kind: "closing"; practice: Practice }
+  | { kind: "closing"; practice: Practice; hasVideos: boolean; lessonLabel: string }
   | { kind: "turn-in" }
 );
 
@@ -36,49 +43,60 @@ export function stepIsManual(step: LessonStep): boolean {
   return step.kind === "video" || step.kind === "closing";
 }
 
+/** The day's lessons in order: the day itself, then its second lesson if any. */
+export function dayLessons(day: DayPlan): LessonPlan[] {
+  return day.secondLesson ? [day, day.secondLesson] : [day];
+}
+
+/** Every video of the day, across both lessons — the one place that counts them. */
+export function dayVideos(day: DayPlan): VideoAssignment[] {
+  return dayLessons(day).flatMap((l) => l.videos);
+}
+
+/** Does the lesson have any hands-on part besides its videos and closing task? */
+export function lessonHasActivities(l: LessonPlan): boolean {
+  return (
+    Boolean(l.warmup) || Boolean(l.warmupGame) || Boolean(l.game) || (l.activities?.length ?? 0) > 0
+  );
+}
+
+/** Every game and activity id of the day, across both lessons (the turn-in boxes). */
+export function dayItemIds(day: DayPlan): string[] {
+  return daySteps(day)
+    .map((s) => stepItem(s))
+    .filter((i): i is string => i !== null && i !== "day");
+}
+
 /**
- * The day in order: warm-up game → warm-up activity → each video (with its
- * practice) → the activities → the day's game → the closing task → the turn-in.
- *
- * Keys are what the student's local progress and the teacher's unlock grant are
- * both recorded against, so they must stay stable: games and activities are
- * keyed by their content `id`, videos by `youtubeId` (two identical ids in one
- * day would collide), the closing task by the literal `"closing"` and the final
- * box by `"turn-in"`.
+ * One lesson's steps: warm-up game → warm-up activity → each video (with its
+ * practice) → the activities → the lesson's game → its closing task.
  */
-export function daySteps(day: DayPlan): LessonStep[] {
+function lessonSteps(
+  l: LessonPlan,
+  opts: { closingKey: string; closingTitle: string; lessonLabel: string; lastVideoOfLesson: (i: number) => boolean; videoOffset: number },
+): LessonStep[] {
   const steps: LessonStep[] = [];
 
-  if (day.warmupGame) {
-    steps.push({
-      kind: "game",
-      key: day.warmupGame.id,
-      title: day.warmupGame.title,
-      game: day.warmupGame,
-    });
+  if (l.warmupGame) {
+    steps.push({ kind: "game", key: l.warmupGame.id, title: l.warmupGame.title, game: l.warmupGame });
   }
 
-  if (day.warmup) {
-    steps.push({
-      kind: "activity",
-      key: day.warmup.id,
-      title: day.warmup.title,
-      activity: day.warmup,
-    });
+  if (l.warmup) {
+    steps.push({ kind: "activity", key: l.warmup.id, title: l.warmup.title, activity: l.warmup });
   }
 
-  for (const [index, video] of day.videos.entries()) {
+  for (const [index, video] of l.videos.entries()) {
     steps.push({
       kind: "video",
       key: video.youtubeId,
       title: `Watch: ${video.title}`,
       video,
-      index,
-      isLast: index === day.videos.length - 1,
+      index: opts.videoOffset + index,
+      isLast: opts.lastVideoOfLesson(index),
     });
   }
 
-  for (const a of day.activities ?? []) {
+  for (const a of l.activities ?? []) {
     steps.push(
       "kind" in a
         ? { kind: "game", key: a.id, title: a.title, optional: a.optional, game: a }
@@ -86,18 +104,59 @@ export function daySteps(day: DayPlan): LessonStep[] {
     );
   }
 
-  if (day.game) {
-    steps.push({ kind: "game", key: day.game.id, title: day.game.title, game: day.game });
+  if (l.game) {
+    steps.push({ kind: "game", key: l.game.id, title: l.game.title, game: l.game });
   }
 
-  if (day.practice) {
+  if (l.practice) {
     steps.push({
       kind: "closing",
-      key: "closing",
-      title: "Finish the day",
-      practice: day.practice,
+      key: opts.closingKey,
+      title: opts.closingTitle,
+      practice: l.practice,
+      hasVideos: l.videos.length > 0,
+      lessonLabel: opts.lessonLabel,
     });
   }
+
+  return steps;
+}
+
+/**
+ * The day in order: lesson 1 (warm-up game → warm-up activity → each video
+ * with its practice → the activities → the game → the closing task), then, if
+ * the day has a second lesson, lesson 2 in the same order, then ONE turn-in.
+ *
+ * Keys are what the student's local progress and the teacher's unlock grant are
+ * both recorded against, so they must stay stable: games and activities are
+ * keyed by their content `id`, videos by `youtubeId` (two identical ids in one
+ * day would collide), lesson 1's closing task by the literal `"closing"`,
+ * lesson 2's by `"closing-2"` and the final box by `"turn-in"`. Keys must be
+ * unique within a day — `lesson-steps.test.ts` checks every week. The second
+ * lesson's first step is titled "Lesson N · …" (N = its `number`, else "Second
+ * lesson · …") and, on a two-lesson day, so is the first lesson's ("Lesson N · …",
+ * else "First lesson · …"), so the timeline shows where each starts.
+ */
+export function daySteps(day: DayPlan): LessonStep[] {
+  const two = Boolean(day.secondLesson);
+  const lessons = dayLessons(day);
+
+  let offset = 0;
+  const steps: LessonStep[] = [];
+  lessons.forEach((l, n) => {
+    const label = l.number ? `lesson ${l.number}` : n === 0 ? "the first lesson" : "the second lesson";
+    const own = lessonSteps(l, {
+      closingKey: n === 0 ? "closing" : "closing-2",
+      closingTitle: two ? `Finish ${label}` : "Finish the day",
+      lessonLabel: label,
+      videoOffset: offset,
+      lastVideoOfLesson: (i) => i === l.videos.length - 1,
+    });
+    offset += l.videos.length;
+    // on a two-lesson day each lesson's first step says which lesson begins there
+    if (two && own.length > 0) own[0] = { ...own[0], title: `${l.number ? `Lesson ${l.number}` : n === 0 ? "First lesson" : "Second lesson"} · ${own[0].title}` };
+    steps.push(...own);
+  });
 
   steps.push({ kind: "turn-in", key: "turn-in", title: "📤 Turn in today's work" });
 

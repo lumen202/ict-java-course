@@ -1,4 +1,4 @@
-// unit3-week10 · Day 3, Part 2 — "the staff dashboard": staff.html + staff.js
+// unit3-week10 · Lesson 3, Part 2 — "the staff dashboard": staff.html + staff.js
 //
 // One page, built on api.js from its first line: a table of every snack (number, name, price, whether
 // it is on the menu) with, on each row, an Edit link to edit-snack.html?id=N, a Take off / Put back
@@ -44,7 +44,7 @@ export const day3Part2: DayGame[] = [
           "Why does staff.html load api.js and not call fetch itself?",
           "Every call goes through the helper: one pattern for a refusal, written once; the page only decides what to write",
           ["fetch doesn't work on this page", "Because the table needs it"],
-          "Yesterday's work, now used from the first line of a new page.",
+          "The last lesson's work, now used from the first line of a new page.",
         ),
       ),
       mission(
@@ -92,7 +92,7 @@ export const day3Part2: DayGame[] = [
       ),
       mission(
         "Two refusals, on purpose. (1) Press Remove on the Kutsinta row and answer OK. Write what the page says. (2) Press the Edit link on any row: which page opens, and with what in the address? Then clean up what you added: if a snack named Practice is still there, press Remove on it, or run  DELETE FROM snacks WHERE snack_id IN (8300, 8301);  in SQLTools.",
-        "(1) Sorry: Snack 90 is used by a sale or a special, and the row stays: Week 9's 409. The note under the table already says what to do instead. (2) edit-snack.html?id=N, the page from Monday, with the row's number.",
+        "(1) Sorry: Snack 90 is used by a sale or a special, and the row stays: Week 9's 409. The note under the table already says what to do instead. (2) edit-snack.html?id=N, the page from Lesson 1, with the row's number.",
         mc(
           "Kutsinta can't be removed, but it can be taken off the menu. Which button does that, and what happens to its old orders?",
           "Take off the menu: the row stays and its orders and sales are untouched",
@@ -155,7 +155,7 @@ export const day3Part2: DayGame[] = [
           { path: "on_staff_page", equals: true, message: "There is no #add-form on this page. Run the line on localhost:8080/staff.html." },
           { path: "has_sales", equals: true, message: "Kutsinta has no sale in /api/sales, so there is no wall to see. Add Week 8's test sales for snack 90." },
           { path: "has_remove_button", equals: true, message: "The Kutsinta row (snack 90) has no button that says exactly Remove." },
-          { path: "message_on_page", equals: "Sorry: Snack 90 is used by a sale or a special", message: "The message line should say exactly  Sorry: Snack 90 is used by a sale or a special : the app's own sentence after Sorry:." },
+          { path: "message_on_page", contains: "is used by a sale or a special", message: "The message line should say  Sorry: Snack 90 is used by a sale or a special  (it may say more if you extended the sentence in Week 9): the app's own sentence after Sorry:." },
           { path: "still_on_menu", equals: true, message: "Kutsinta should still be there after a refused Remove." },
           { path: "row_still_there", equals: true, message: "The Kutsinta row should still be in the table." },
         ],

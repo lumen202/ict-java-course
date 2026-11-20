@@ -5,7 +5,7 @@
 // EX: the finished stage's answer (the task's `example`). PREV: the answer of the stage
 // BEFORE the task's feature (the task's `previousStage`): Week 9's final app for new endpoints,
 // a lab's first (incomplete) version for the later fixes, and the page without the new control
-// or before the refactor for the page tasks. Day 4's tasks have no PREV on purpose: the split
+// or before the refactor for the page tasks. Lesson 4's tasks have no PREV on purpose: the split
 // changes nothing a browser can see (see week10.test.ts, the allowlist). Ids, timestamps and
 // the random snack numbers differ on every run; the shape and the statuses are what matter.
 // Never shown to students.

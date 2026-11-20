@@ -1,4 +1,4 @@
-// unit3-week10 · Day 5, Part 2 — "the home page's hours, and the whole site"
+// unit3-week10 · Lesson 5, Part 2 — "the home page's hours, and the whole site"
 //
 // Part 1 put the hours in a table. Part 2 shows them on index.html through api.js, replacing the typed
 // Mon–Fri line of Week 5's <pre> (Saturday has no column in canteen_info: the lab says so and leaves the
@@ -71,7 +71,7 @@ export const day5Part2: DayGame[] = [
           "Which files did you edit to change the closing time on the home page?",
           "None: the table changed, and the page asked for it",
           ["index.html", "SnackController.java"],
-          "This is the whole week in one line: the page, the app and the ledger agree because only the ledger holds the fact.",
+          "This is Lessons 1 to 5 in one line: the page, the app and the ledger agree because only the ledger holds the fact.",
         ),
       ),
       mission(
@@ -81,7 +81,7 @@ export const day5Part2: DayGame[] = [
           "Why must no public page link to staff.html?",
           "It is for the people who run the canteen; a link in the menu would advertise it to every customer",
           ["Because links slow the page", "Because Spring forbids it"],
-          "Not a lock: anyone who knows the address can still open it. It is only not advertised, and you wrote that down on Wednesday.",
+          "Not a lock: anyone who knows the address can still open it. It is only not advertised, and you wrote that down in Lesson 3.",
         ),
       ),
       mission(

@@ -1,11 +1,11 @@
 // unit3-week10 — the Java, SQL and page code the week's labs type, as constants.
 //
 // Week 10 starts from Week 9's FINAL controller (`CONTROLLER_D5` in
-// ../unit3-week9/snippets.ts). Days 1 to 3 change it by anchored splicing (every
+// ../unit3-week9/snippets.ts). Lessons 1 to 3 change it by anchored splicing (every
 // splice throws if its anchor is missing or appears a different number of times
-// than expected); Day 4 moves the SQL into repositories, which rewrites the
-// controller, so Day 4's controller is written as whole method strings (one
-// constant per method); Day 5 splices again. Every stage was extracted from this
+// than expected); Lesson 4 moves the SQL into repositories, which rewrites the
+// controller, so Lesson 4's controller is written as whole method strings (one
+// constant per method); Lesson 5 splices again. Every stage was extracted from this
 // module, compiled against Spring Boot 4.1.1 and a real MySQL 8.0 ledger, and
 // probed (see docs/agent/log/2026-11-18-week10-*.md).
 //
@@ -13,9 +13,9 @@
 //   CONTROLLER_D1A  the soft-delete filter on the plain list only          (the first version)
 //   CONTROLLER_D1B  + GET and PUT /api/snacks/{id}/available (still the first-version filter)
 //   CONTROLLER_D1C  the filter on every path that reads snacks
-//   CONTROLLER_D1   + 409 when an order names a snack that is off the menu  (Day 1 final)
-//   CONTROLLER_D3   + GET /api/staff/snacks                                 (Day 2 changes no Java)
-//   CONTROLLER_D4   the controller split into three repositories            (Day 4 final)
+//   CONTROLLER_D1   + 409 when an order names a snack that is off the menu  (Lesson 1 final)
+//   CONTROLLER_D3   + GET /api/staff/snacks                                 (Lesson 2 changes no Java)
+//   CONTROLLER_D4   the controller split into three repositories            (Lesson 4 final)
 //   CONTROLLER_D5   + canteen_info behind GET /api/info                     (Week 10 FINAL)
 
 import {
@@ -39,12 +39,12 @@ export const LAB_SNACK = "Kutsinta";
 
 // ---- splice helpers (each throws unless the anchor appears exactly `times` times) ----
 
-const replaceExactly = (code: string, from: string, to: string, times = 1) => {
+export const replaceExactly = (code: string, from: string, to: string, times = 1) => {
   const n = code.split(from).length - 1;
   if (n !== times) throw new Error(`anchor appears ${n} times, expected ${times}: ${from}`);
   return code.split(from).join(to);
 };
-const insertAfter = (code: string, anchor: string, add: string) => replaceExactly(code, anchor, `${anchor}\n${add}`);
+export const insertAfter = (code: string, anchor: string, add: string) => replaceExactly(code, anchor, `${anchor}\n${add}`);
 /** Adds methods as the last members of the class (just above its closing brace). */
 const addMethods = (code: string, ...blocks: string[]) => {
   if (!code.endsWith("\n}")) throw new Error("controller must end with a closing brace");
@@ -76,7 +76,7 @@ export const SQL_CANTEEN_INFO_INSERT = "INSERT INTO canteen_info (info_id, name,
 export const SQL_CANTEEN_INFO_LATE = "UPDATE canteen_info SET closes = '16:30' WHERE info_id = 1;";
 export const SQL_CANTEEN_INFO_BACK = "UPDATE canteen_info SET closes = '16:00' WHERE info_id = 1;";
 
-// ---- Day 1: soft delete -----------------------------------------------------
+// ---- Lesson 1: soft delete -----------------------------------------------------
 
 const PLAIN_OLD = '"SELECT snack_id, name, price FROM snacks ORDER BY snack_id"';
 const PLAIN_NEW = '"SELECT snack_id, name, price FROM snacks WHERE available = TRUE ORDER BY snack_id"';
@@ -142,7 +142,7 @@ const ORDER_REFUSE = `        Snack snack = getSnack(request.snack_id());
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Snack " + snack.snack_id() + " is not available");
         }
 `;
-/** The lines Day 1 adds under getSnack(...) in placeOrder, as the lab types them (unindented). */
+/** The lines Lesson 1 adds under getSnack(...) in placeOrder, as the lab types them (unindented). */
 export const ORDER_REFUSE_LINES = ORDER_REFUSE.split("\n")
   .slice(1, -1)
   .map((l) => l.slice(8))
@@ -154,7 +154,7 @@ export const CONTROLLER_D1B = addMethods(CONTROLLER_D1A, AVAILABLE_RECORDS, GET_
 export const CONTROLLER_D1C = filterRest(CONTROLLER_D1B);
 export const CONTROLLER_D1 = replaceExactly(CONTROLLER_D1C, ORDER_REFUSE_OLD, ORDER_REFUSE);
 
-// ---- Day 3: the staff list ---------------------------------------------------
+// ---- Lesson 3: the staff list ---------------------------------------------------
 
 export const STAFF_SNACK_RECORD = "public record StaffSnack(int snack_id, String name, int price, boolean available) {\n}";
 export const STAFF_LIST = `@GetMapping("/api/staff/snacks")
@@ -165,7 +165,7 @@ public List<StaffSnack> staffSnacks() {
 }`;
 export const CONTROLLER_D3 = addMethods(CONTROLLER_D1, STAFF_LIST);
 
-// ---- Day 4: repositories ------------------------------------------------------
+// ---- Lesson 4: repositories ------------------------------------------------------
 
 export const SPECIAL_RECORD_FILE = "public record Special(int snack_id, String name, int price, int special_price) {\n}";
 export const CANTEEN_INFO_FILE = "public record CanteenInfo(String name, String opens, String closes) {\n}";
@@ -694,7 +694,7 @@ const D4_ORDER = [
 
 export const CONTROLLER_D4 = `${D4_IMPORTS}\n\n${CONTROLLER_D4_HEAD}\n\n${D4_ORDER.map((k) => indent(D4_METHODS[k])).join("\n\n")}\n}`;
 
-// ---- Day 5: the canteen_info table -------------------------------------------
+// ---- Lesson 5: the canteen_info table -------------------------------------------
 
 export const INFO_REPOSITORY_BODY = `@Repository
 public class InfoRepository {
@@ -784,7 +784,7 @@ export const API_JS = `${API_JS_READ}\n\n${API_JS_REQUEST}\n\n${API_JS_PUBLIC}`;
 export const withApiScript = (html: string, script: string) =>
   replaceExactly(html, `  <script src="${script}"></script>`, `  <script src="api.js"></script>\n  <script src="${script}"></script>`);
 
-// ---- Day 1, Part 2: the availability button on edit-snack.html ----------------
+// ---- Lesson 1, Part 2: the availability button on edit-snack.html ----------------
 
 export const EDIT_SNACK_AVAILABILITY_BUTTON = `<button type="button" id="availability"></button>`;
 export const EDIT_SNACK_HTML_D1 = insertAfter(EDIT_SNACK_HTML_D4, '  <button type="button" id="remove">Remove this snack</button>', `  ${EDIT_SNACK_AVAILABILITY_BUTTON}`);
@@ -838,7 +838,7 @@ availabilityButton.addEventListener("click", function () {
 
 export const EDIT_SNACK_JS_D1 = `${EDIT_SNACK_JS_D4}\n\n${EDIT_SNACK_JS_AVAILABILITY}`;
 
-// ---- Day 2: edit-snack.js and special.js on api.js -----------------------------
+// ---- Lesson 2: edit-snack.js and special.js on api.js -----------------------------
 
 export const EDIT_SNACK_HTML_D2 = withApiScript(EDIT_SNACK_HTML_D1, "edit-snack.js");
 
@@ -964,7 +964,7 @@ document.getElementById("remove-special").addEventListener("click", function () 
     });
 });`;
 
-// ---- Day 2, Part 2: orders.js and add-snack.js on api.js ------------------------
+// ---- Lesson 2, Part 2: orders.js and add-snack.js on api.js ------------------------
 
 export const ORDERS_HTML_D2B = withApiScript(ORDERS_HTML_D3, "orders.js");
 
@@ -1057,7 +1057,7 @@ form.addEventListener("submit", function (event) {
     });
 });`;
 
-// ---- Day 3, Part 2: staff.html + staff.js ---------------------------------------
+// ---- Lesson 3, Part 2: staff.html + staff.js ---------------------------------------
 
 export const STAFF_HTML = `<!DOCTYPE html>
 <html>
@@ -1205,7 +1205,7 @@ ${STAFF_JS_ADD}
 
 ${STAFF_JS_START}`;
 
-// ---- Day 4, Part 2: the summary line on the dashboard ----------------------------
+// ---- Lesson 4, Part 2: the summary line on the dashboard ----------------------------
 
 export const STAFF_SUMMARY_LINES = '  <p id="summary"></p>\n  <button type="button" id="refresh">Refresh</button>';
 export const STAFF_HTML_D4 = replaceExactly(STAFF_HTML, '  <p id="message"></p>', `${STAFF_SUMMARY_LINES}\n  <p id="message"></p>`);
@@ -1241,7 +1241,7 @@ ${STAFF_JS_ADD}
 
 ${STAFF_JS_START_D4}`;
 
-// ---- Day 5, Part 2: index.html's hours and special on api.js -----------------------
+// ---- Lesson 5, Part 2: index.html's hours and special on api.js -----------------------
 
 export const INDEX_HOURS_LINE = `<p id="hours"></p>`;
 export const INDEX_API_SCRIPT_LINES = `<script src="api.js"></script>\n<script src="index.js"></script>`;
@@ -1261,7 +1261,7 @@ apiGet("/api/info")
     document.getElementById("hours").textContent = \`Sorry: \${error.message}\`;
   });`;
 
-// ---- Day 2: console lines the lab uses on a page that loads api.js -------------------
+// ---- Lesson 2: console lines the lab uses on a page that loads api.js -------------------
 
 /** Places an order and cancels it through apiSend, printing what the helper did (a 204 has no body). */
 export const API_TRY_DELETE = `apiSend("POST", "/api/orders", { snack_id: 90, qty: 1 }).then(order => apiSend("DELETE", "/api/orders/" + order.order_id)).then(answer => console.log("RESOLVED with", JSON.stringify(answer)), error => console.log("FAILED:", error.name, error.message))`;
@@ -1269,13 +1269,13 @@ export const API_TRY_DELETE = `apiSend("POST", "/api/orders", { snack_id: 90, qt
 export const API_TRY_MISSING = `apiGet("/api/snacks/99999").then(answer => console.log("RESOLVED with", JSON.stringify(answer)), error => console.log("FAILED:", error.name, error.message))`;
 export const API_TRY_GOOD = `apiGet("/api/snacks/90").then(answer => console.log("RESOLVED with", JSON.stringify(answer)), error => console.log("FAILED:", error.name, error.message))`;
 
-/** Week 8's index.js block that asks for the special; Day 5 replaces it with INDEX_JS_D5 (which also asks for the hours). */
+/** Week 8's index.js block that asks for the special; Lesson 5 replaces it with INDEX_JS_D5 (which also asks for the hours). */
 export const INDEX_SPECIAL_BLOCK_OLD = INDEX_SPECIAL_NEW;
 /** The Mon–Fri line of Week 5's opening-hours <pre>: typed data that canteen_info now holds. */
 export const INDEX_HOURS_PRE_LINE = "Mon–Fri   7:00–16:00";
 export const SQL_CANTEEN_INFO_SELECT = "SELECT * FROM canteen_info;";
 export const SQL_CANTEEN_INFO_EMPTY = "DELETE FROM canteen_info WHERE info_id = 1;";
-/** The fields and constructor after Day 5: a fourth repository. (CONTROLLER_D5 contains exactly this; week10.test.ts checks.) */
+/** The fields and constructor after Lesson 5: a fourth repository. (CONTROLLER_D5 contains exactly this; week10.test.ts checks.) */
 export const D5_FINAL_CONSTRUCTOR = `private final SnackRepository snacks;
 private final OrderRepository orders;
 private final SpecialRepository specials;
@@ -1288,7 +1288,7 @@ public SnackController(SnackRepository snacks, OrderRepository orders, SpecialRe
     this.infos = infos;
 }`;
 
-// ---- Day 2, Part 2: order.js on api.js (the page where the new 409 shows) -----------------
+// ---- Lesson 2, Part 2: order.js on api.js (the page where the new 409 shows) -----------------
 
 /** Week 7's snack drop-down loader, through the helper. */
 export const ORDER_OPTIONS_API = `apiGet("/api/snacks")
@@ -1320,7 +1320,7 @@ export const ORDER_SUBMIT_CALL_API = `apiSend("POST", "/api/orders", order)
 
 const ORDER_SUBMIT_AT = ORDER_JS_V2.indexOf('  fetch("/api/orders", {');
 if (ORDER_SUBMIT_AT < 0) throw new Error("order.js submit anchor not found");
-/** The text of Week 7's submit listener that Day 2 replaces: from its fetch to the end of the file. */
+/** The text of Week 7's submit listener that Lesson 2 replaces: from its fetch to the end of the file. */
 export const ORDER_SUBMIT_CALL_OLD = ORDER_JS_V2.slice(ORDER_SUBMIT_AT);
 export const ORDER_JS_API = replaceExactly(replaceExactly(ORDER_JS_V2, ORDER_OPTIONS_FETCH, ORDER_OPTIONS_API), ORDER_SUBMIT_CALL_OLD, `  ${ORDER_SUBMIT_CALL_API.trimStart()}`);
 export const ORDER_SCRIPT_TAGS = `  <script src="api.js"></script>\n  <script src="order.js"></script>`;

@@ -1,4 +1,4 @@
-// unit3-week10 · Day 4, Part 2 — "a summary line on the staff page"
+// unit3-week10 · Lesson 4, Part 2 — "a summary line on the staff page"
 //
 // The dashboard gains the smaller of the two options from the arc: a summary line from /api/summary
 // ("N orders · ₱X in sales", the same words as the orders board) and a Refresh button that asks for the

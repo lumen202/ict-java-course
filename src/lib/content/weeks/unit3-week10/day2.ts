@@ -1,4 +1,4 @@
-// unit3-week10 · Day 2 — One helper for every page: api.js
+// unit3-week10 · Lesson 2 — One helper for every page: api.js
 //
 // Every page since Week 7 copies the same ten lines: fetch, then response.json(), then if
 // response.ok … else Sorry: …, with `response.status === 204` for the DELETEs. Today they become one
@@ -108,11 +108,11 @@ export const day2: DayPlan = {
   activities: [
     {
       kind: "quest",
-      id: "real-lab",
+      id: "real-lab-2",
       inline: true,
       title: "🛠️ Part 1 · Real lab: write api.js, then move two pages onto it",
       intro:
-        "You will write the helper the quick way first and watch it fail in two ways, fix it, and then move edit-snack.js and special.js onto it without changing anything a person would see. A page file needs only Ctrl+Shift+R. Everything today lives in static/, next to menu.html. Nothing in Java changes.",
+        "You will write the helper the quick way first and watch it fail in two ways, fix it, and then move edit-snack.js and special.js onto it without changing anything a person would see. A page file needs only Ctrl+Shift+R. Everything in this lesson lives in static/, next to menu.html. Nothing in Java changes.",
       missions: [
         mission(
           "Create api.js (right-click the static folder → New File → api.js). Press Escape to close any suggestion, then type or paste the first version:\n\n" +
@@ -164,9 +164,9 @@ export const day2: DayPlan = {
             EDIT_SNACK_JS_SAVE_API +
             "\n\nRemove becomes:\n\n" +
             EDIT_SNACK_JS_REMOVE_API +
-            "\n\n(Remove's message still says  Snack N is off the menu.  Those are Week 9's words, and Week 9's checkpoint checks them, so they stay. Remember what Remove really does: it deletes the row for good, which only works for a snack nobody has ordered. Taking a snack off the menu, with the button below, keeps the row.)\n\nand the availability button from Monday becomes:\n\n" +
+            "\n\n(Remove's message still says  Snack N is off the menu.  Those are Week 9's words, and Week 9's checkpoint checks them, so they stay. Remember what Remove really does: it deletes the row for good, which only works for a snack nobody has ordered. Taking a snack off the menu, with the button below, keeps the row.)\n\nand the availability button from Lesson 1 becomes:\n\n" +
             EDIT_SNACK_JS_AVAILABILITY_API +
-            "\n\nThe top of the file (the lines that read ?id= and find the page's parts) stays as it was. Press Ctrl+Shift+R and do by hand what this week's Monday and Week 9's checkpoints did on this page: Save a new price on Kutsinta and put it back, open ?id=99999, and press Remove on Kutsinta (it is refused). For the availability button use your practice snack and not Kutsinta: run  SELECT * FROM snacks WHERE snack_id = 8000;  first and, if it returns nothing, add it with  " +
+            "\n\nThe top of the file (the lines that read ?id= and find the page's parts) stays as it was. Press Ctrl+Shift+R and do by hand what this week's Lesson 1 and Week 9's checkpoints did on this page: Save a new price on Kutsinta and put it back, open ?id=99999, and press Remove on Kutsinta (it is refused). For the availability button use your practice snack and not Kutsinta: run  SELECT * FROM snacks WHERE snack_id = 8000;  first and, if it returns nothing, add it with  " +
             SQL_PRACTICE_SNACK +
             "  open edit-snack.html?id=8000, press the button twice and read the label each time, then remove the snack with  " +
             SQL_CLEAN_PRACTICE +
@@ -289,7 +289,7 @@ export const day2: DayPlan = {
     ...day2Part2,
     {
       kind: "quest",
-      id: "error-clinic",
+      id: "error-clinic-2",
       inline: true,
       title: "🩺 Error clinic: five students, five helpers",
       intro: "Each patient is a real failure of this kind of refactor, and each was observed. Say what is wrong and what you would change.",
@@ -353,14 +353,14 @@ export const day2: DayPlan = {
     },
     {
       kind: "quest",
-      id: "make-your-own",
+      id: "make-your-own-2",
       inline: true,
       title: "✨ Your own helper",
       intro: "Make api.js do one more useful thing. Do at least one idea; if you have time, do more.",
       missions: [
         {
           task:
-            "Pick one idea, or invent your own. Keep every checkpoint passing. Ideas: (1) apiDelete(path) and apiPut(path, body) as two one-line functions that call apiSend (a page can then say what it means); (2) a  console.log  of every call's method and path inside request(), to see the pattern of a page; (3) menu.js, order.js, tables.js and ledger.js still call fetch( themselves: move ONE of them onto apiGet and say what changed; (4) write in notes.md what apiSend does when the body is left out, and why a DELETE doesn't need one; (5) harder: make request() retry once after one second when the app can't be reached, and say in notes.md why you would NOT retry a POST.",
+            "Pick one idea, or invent your own. Keep every checkpoint passing. Ideas: (1) apiDelete(path) and apiPut(path, body) as two one-line functions that call apiSend (a page can then say what it means); (2) a  console.log  of every call's method and path inside request(), to see the pattern of a page; (3) menu.js, tables.js and ledger.js still call fetch( themselves: move ONE of them onto apiGet and say what changed; (4) write in notes.md what apiSend does when the body is left out, and why a DELETE doesn't need one; (5) harder: make request() retry once after one second when the app can't be reached, and say in notes.md why you would NOT retry a POST.",
           hint: "For idea 3, pick the smallest page. Remember the page's script tag order. For idea 5, think about what retrying an order does if the first one arrived.",
         },
         paste(
@@ -379,7 +379,7 @@ export const day2: DayPlan = {
     boss: { name: "the Ten Lines", emoji: "📋" },
     questions: [
       bq("What is a refactor?", "Changing how code is written without changing what it does", ["Adding a new feature", "Deleting the tests"], "The behaviour is the promise; the shape is what moves."),
-      bq("How do you check a refactor?", "Run the same checks as before: the answers must be the same", ["Read it once more", "Count the lines"], "That is why today's checkpoints are last week's checks again, plus one structural question."),
+      bq("How do you check a refactor?", "Run the same checks as before: the answers must be the same", ["Read it once more", "Count the lines"], "That is why this lesson's checkpoints are last week's checks again, plus one structural question."),
       bq("Why must <script src=\"api.js\"> come before the page's own script?", "Tags run in order, and the page's script calls apiGet straight away", ["Browsers sort them", "api.js is the largest"], "The first script tag runs first."),
       bq("What does apiSend(\"DELETE\", …) resolve with for a 204?", "null, decided from the status before any JSON is read", ["An empty object", "The text of the answer"], "A 204 has no body: nothing to parse."),
       bq("The first api.js said  response.json()  for every answer. What went wrong on a 204?", "SyntaxError: Unexpected end of JSON input, although the delete worked", ["A 404", "Nothing: it worked"], "Observed in Chrome."),
@@ -392,16 +392,16 @@ export const day2: DayPlan = {
     ],
   },
   practice: {
-    intro: "Exit ticket: type these into the turn-in box below.",
+    intro: "Exit tickets: type your answers to these, and to the exit ticket of the first lesson of the day (from your notes.md), into the turn-in box below.",
     steps: [
       "In your own words: what does api.js do for a page, and what are the three things apiGet or apiSend can give back?",
       "What were the two mistakes of the first api.js, and what did each look like on screen or in the Console?",
       "Why does the helper look at the status 204 before it reads any JSON?",
       "How did you check that moving two pages onto api.js changed nothing?",
       "What would you change in one place now if the app's error key were renamed?",
-      "What surprised you or broke today, and why it happened.",
+      "What surprised you or broke in this lesson, and why it happened.",
       "One question you still have.",
     ],
-    note: "Two pages are on the helper. Part 2 moves the orders board, the add page and the order form, then tomorrow the staff list gets a page that is built on api.js from its first line.",
+    note: "Two pages are on the helper. Part 2 moved the orders board, the add page and the order form, then in the next lesson the staff list gets a page that is built on api.js from its first line.",
   },
 };

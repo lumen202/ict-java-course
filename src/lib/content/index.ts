@@ -30,7 +30,7 @@ export const roadmap: { unit: string; items: string[] }[] = [
   {
     unit: "Unit 3 · REST APIs with Spring Boot",
     items: [
-      "Weeks 11–12 — Logins, errors end to end, and one program you can hand to someone",
+      "Week 11 — Logins and one program you can hand to someone",
     ],
   },
   {

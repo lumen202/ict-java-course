@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createState, cloneState, runBatch } from "../minisql";
 import { weeks } from "./index";
 import type { DayPlan, SqlConsoleGame } from "./types";
+import { dayLessons } from "@/lib/lesson-steps";
 
 /**
  * Every authored `sql-console` task, run against the real engine exactly the
@@ -28,7 +29,7 @@ import type { DayPlan, SqlConsoleGame } from "./types";
 const ANNOUNCES_FAILURE = /\b1\d{3}\b|error|break|refus|bounce|reject|complain/i;
 
 function consoles(day: DayPlan): SqlConsoleGame[] {
-  const blocks = [day.warmupGame, ...(day.activities ?? []), day.game];
+  const blocks = dayLessons(day).flatMap((l) => [l.warmupGame, ...(l.activities ?? []), l.game]);
   return blocks.filter(
     (b): b is SqlConsoleGame => !!b && "kind" in b && b.kind === "sql-console",
   );

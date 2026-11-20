@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { weeks } from "@/lib/content";
+import { dayVideos } from "@/lib/lesson-steps";
 import { getCourseState, visibleDayCount } from "@/lib/release";
 
 export const metadata: Metadata = { title: "Lessons" };
@@ -70,9 +71,11 @@ export default async function LessonsPage() {
                             {d.focus}
                           </span>
                           <span className="mt-0.5 block text-xs text-zinc-500">
-                            {d.videos.length === 0
+                            {dayVideos(d).length === 0
                               ? "Practice only"
-                              : `${d.videos.length} video${d.videos.length > 1 ? "s" : ""}`}
+                              : `${d.secondLesson ? "2 lessons · " : ""}${dayVideos(d).length} video${
+                                  dayVideos(d).length > 1 ? "s" : ""
+                                }`}
                           </span>
                         </span>
                         {now && (

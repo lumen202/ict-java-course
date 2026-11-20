@@ -155,7 +155,7 @@ export function UploadTurnIn({
             <span className="shrink-0 font-semibold text-emerald-700 dark:text-emerald-400">
               {i + 1}.
             </span>
-            <span>{s}</span>
+            <span className="whitespace-pre-wrap break-words">{s}</span>
           </li>
         ))}
       </ol>

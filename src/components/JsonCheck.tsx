@@ -131,7 +131,7 @@ export function JsonCheck({
                 <p className="text-xs font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400">
                   Checkpoint
                 </p>
-                <p className="mt-1 text-sm font-medium leading-relaxed">{task.goal}</p>
+                <p className="mt-1 text-sm font-medium leading-relaxed whitespace-pre-wrap break-words">{task.goal}</p>
                 {task.url && (
                   <p className="mt-2 inline-block rounded-md bg-zinc-950 px-2 py-1 font-mono text-xs text-emerald-300">
                     {task.url}

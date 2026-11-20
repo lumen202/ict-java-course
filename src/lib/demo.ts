@@ -2,6 +2,7 @@ import "server-only";
 import { createClient as createSupabaseClient, type SupabaseClient } from "@supabase/supabase-js";
 import { getWeek } from "@/lib/content";
 import type { DayPlan } from "@/lib/content/types";
+import { dayItemIds } from "@/lib/lesson-steps";
 
 // Demo mode — a throwaway private classroom for anyone who wants to look
 // around without being on the teacher's class list.
@@ -108,10 +109,11 @@ export async function signedInClient(email: string, password: string): Promise<S
  * silently seeding an orphan box the week page never shows.
  */
 function seedItemsForDay(day: DayPlan, personIndex: number): { item: string; content: string }[] {
-  const ids = [
-    ...(day.activities ?? []).map((a) => a.id),
-    ...(day.game ? [day.game.id] : []),
-  ].slice(0, 3);
+  // The day's first lesson's activities and game, capped at three (the seed
+  // only needs a few believable boxes). Only a day with neither falls back to
+  // every box of the day, warm-ups and second lesson included.
+  const own = [...(day.activities ?? []).map((a) => a.id), ...(day.game ? [day.game.id] : [])];
+  const ids = (own.length > 0 ? own : dayItemIds(day)).slice(0, 3);
 
   const rows = ids.map((item, i) => ({
     item,

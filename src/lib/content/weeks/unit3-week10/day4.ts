@@ -1,4 +1,4 @@
-// unit3-week10 · Day 4 — Repositories: the SQL moves out of the controller, and nothing a client sees changes
+// unit3-week10 · Lesson 4 — Repositories: the SQL moves out of the controller, and nothing a client sees changes
 //
 // SnackController has done everything since Week 8: the HTTP (addresses, statuses, the 400/404/409
 // decisions) AND every SQL statement. Today the SQL moves into three @Repository classes
@@ -8,7 +8,7 @@
 // group of methods at a time (the app compiles and answers at every step) and runs the battery after each.
 // Observed on a real build (2026-11-18):
 //  - the split app (CONTROLLER_D4 + three repositories + StaffSnack/Special/CanteenInfo as their own files)
-//    answers the whole battery (SPLIT_BATTERY: 0 mismatches) and every Day 1 and Day 3 checkpoint task, and
+//    answers the whole battery (SPLIT_BATTERY: 0 mismatches) and every Lesson 1 and Lesson 3 checkpoint task, and
 //    Week 9's snack wall, exactly as the unsplit app did;
 //  - a SnackRepository without @Repository: the app does NOT start. "APPLICATION FAILED TO START",
 //    Description: "Parameter 0 of constructor in com.example.canteen.SnackController required a bean of
@@ -92,7 +92,7 @@ export const day4: DayPlan = {
           "What does constructor injection mean?",
           "The class lists what it needs in its constructor, and Spring creates those things and passes them in",
           ["The class builds everything with new", "Spring copies the class"],
-          "You wrote  SnackController(JdbcClient jdbc)  in Week 8 and never created a JdbcClient. Today's classes use the same mechanism.",
+          "You wrote  SnackController(JdbcClient jdbc)  in Week 8 and never created a JdbcClient. This lesson's classes use the same mechanism.",
         ),
       ),
     ],
@@ -117,14 +117,14 @@ export const day4: DayPlan = {
   activities: [
     {
       kind: "quest",
-      id: "real-lab",
+      id: "real-lab-2",
       inline: true,
       title: "🛠️ Part 1 · Real lab: move the SQL, one group at a time",
       intro:
         "You will not rewrite the app. You will move SQL, in three steps, and after every step the app must answer exactly as before. A battery line, run before and after, is how you know. Restart after every change to a .java file, and read the red errors before you press Run: if the Problems panel has any, fix them first.",
       missions: [
         mission(
-          "BEFORE. First run every checkpoint you have passed in Weeks 9 and 10 once more (paste each answer again; they should all clear) and write down any that don't. Then, on localhost:8080/menu.html, run this one line and write what it copied. It makes and removes its own snack, and lists by name anything that doesn't match what the app answered before today:\n\n" +
+          "BEFORE. First run every checkpoint you have passed in Weeks 9 and 10 once more (paste each answer again; they should all clear) and write down any that don't. Then, on localhost:8080/menu.html, run this one line and write what it copied. It makes and removes its own snack, and lists by name anything that doesn't match what the app answered before this lesson:\n\n" +
             SPLIT_BATTERY,
           "You want  \"mismatches\":[]  and  \"everything_same\":true.  If it lists something now, fix that first: you can't tell what the split broke if the app was already off.",
           mc(
@@ -215,7 +215,7 @@ export const day4: DayPlan = {
       intro:
         "A refactor changes nothing you can see, so these lines are the checks you already know: if the split is right they pass exactly as they did before it. Each makes its own snack (named Check and a number) and removes it. If one leaves a snack behind, remove it with  " +
         SQL_CLEAN_CHECKS +
-        "  Week 9's checkpoints and this week's Monday and Wednesday checkpoints should pass again as well: run them too.",
+        "  Week 9's checkpoints and this week's Lesson 1 and Lesson 3 checkpoints should pass again as well: run them too.",
       tasks: [
         {
           goal: "Open localhost:8080/menu.html, press F12 → Console, and run this line. It sends a battery of requests (the menu, a sort, a bad sort, a missing snack, an add and a duplicate, a change, an order and its change and its cancel, a removal, Kutsinta's wall, the summary, the staff list, the info and the special) and names anything that doesn't answer as it did. Paste what it copies.",
@@ -230,7 +230,7 @@ export const day4: DayPlan = {
           example: EX.d4Battery,
         },
         {
-          goal: "Monday's retire-and-restore check, run again on the split app. Run this line on a localhost:8080 page and paste what it copies.",
+          goal: "Lesson 1's retire-and-restore check, run again on the split app. Run this line on a localhost:8080 page and paste what it copies.",
           command: AVAILABLE_ROUNDTRIP,
           checks: [
             { is: "object", message: "This should be one small object starting with {." },
@@ -241,12 +241,12 @@ export const day4: DayPlan = {
             { path: "back_on_menu", equals: true, message: "After available:true the snack should be back on the menu." },
             { path: "cleaned_up", equals: true, message: "The line couldn't remove its snack; use the cleanup statement above." },
           ],
-          hint: "If this passed on Monday and fails now, the SQL was moved wrongly: compare the repository method with the SELECT or UPDATE it replaced.",
+          hint: "If this passed in Lesson 1 and fails now, the SQL was moved wrongly: compare the repository method with the SELECT or UPDATE it replaced.",
           solution: SNACK_REPOSITORY,
           example: EX.d4Roundtrip,
         },
         {
-          goal: "Monday's every-path check, again. Run this line on a localhost:8080 page and paste what it copies.",
+          goal: "Lesson 1's every-path check, again. Run this line on a localhost:8080 page and paste what it copies.",
           command: AVAILABLE_EVERY_PATH,
           checks: [
             { is: "object", message: "This should be one small object starting with {." },
@@ -259,7 +259,7 @@ export const day4: DayPlan = {
           example: EX.d4EveryPath,
         },
         {
-          goal: "Monday's refused order, again. Run this line on a localhost:8080 page and paste what it copies.",
+          goal: "Lesson 1's refused order, again. Run this line on a localhost:8080 page and paste what it copies.",
           command: ORDER_REFUSED,
           checks: [
             { is: "object", message: "This should be one small object starting with {." },
@@ -273,7 +273,7 @@ export const day4: DayPlan = {
           example: EX.d4Order,
         },
         {
-          goal: "Wednesday's staff list, again. Run this line on a localhost:8080 page and paste what it copies.",
+          goal: "Lesson 3's staff list, again. Run this line on a localhost:8080 page and paste what it copies.",
           command: STAFF_LIST_ROUNDTRIP,
           checks: [
             { is: "object", message: "This should be one small object starting with {." },
@@ -380,7 +380,7 @@ export const day4: DayPlan = {
     ...day4Part2,
     {
       kind: "quest",
-      id: "error-clinic",
+      id: "error-clinic-2",
       inline: true,
       title: "🩺 Error clinic: five students, five repositories",
       intro: "Each patient is a real failure of this kind of lab. The first, second and fifth were observed on a real build.",
@@ -444,14 +444,14 @@ export const day4: DayPlan = {
     },
     {
       kind: "quest",
-      id: "make-your-own",
+      id: "make-your-own-2",
       inline: true,
       title: "✨ Your own repository method",
       intro: "Add something through the new layers. Do at least one idea; if you have time, do more.",
       missions: [
         {
           task:
-            "Pick one idea, or invent your own. Keep every checkpoint passing. Ideas: (1) SnackRepository.count() with  SELECT COUNT(*) FROM snacks WHERE available = TRUE  and an endpoint GET /api/snacks/count that answers a small record; (2) OrderRepository.listForSnack(int snackId) and GET /api/snacks/{id}/orders, with a 404 when the snack doesn't exist (the repository returns the list, the controller decides); (3) move the 400 checks out of addSnack and updateSnack into ONE private method in the controller (they are written twice), and run the battery; (4) write in notes.md which of the three repositories would get a method for 'the five newest sales', and why; (5) harder: an InfoRepository for the hard-coded CanteenInfo is tomorrow's job: sketch its one method on paper first.",
+            "Pick one idea, or invent your own. Keep every checkpoint passing. Ideas: (1) SnackRepository.count() with  SELECT COUNT(*) FROM snacks WHERE available = TRUE  and an endpoint GET /api/snacks/count that answers a small record; (2) OrderRepository.listForSnack(int snackId) and GET /api/snacks/{id}/orders, with a 404 when the snack doesn't exist (the repository returns the list, the controller decides); (3) write in notes.md, for each repository method, whether it returns a list, an Optional or a count, and why the controller still decides the status; (4) write in notes.md which of the three repositories would get a method for 'the five newest sales', and why; (5) harder: an InfoRepository for the hard-coded CanteenInfo is the next lesson's job: sketch its one method in notes.md first.",
           hint: "Ideas 1 and 2 add a method to a repository and one to the controller; restart after each. For idea 3, the private method takes the name and the price and throws; the two endpoints call it.",
         },
         paste(
@@ -483,16 +483,16 @@ export const day4: DayPlan = {
     ],
   },
   practice: {
-    intro: "Exit ticket: type these into the turn-in box below.",
+    intro: "Exit tickets: type your answers to these, and to the exit ticket of the first lesson of the day (from your notes.md), into the turn-in box below.",
     steps: [
       "In your own words: what does each of the three repositories hold, and what does the controller keep?",
       "What did you run before the split and after it, and what told you nothing had changed?",
       "What happens at startup if a repository has no @Repository, and how do you fix it?",
       "Why must a repository's update() or delete() return exactly the count it got?",
       "Which gauntlet scenario surprised you, and what did you learn from it?",
-      "What surprised you or broke today, and why it happened.",
+      "What surprised you or broke in this lesson, and why it happened.",
       "One question you still have.",
     ],
-    note: "The controller is thinner and the SQL has a home. Part 2 puts a summary line on the dashboard. Tomorrow you look for data typed in by hand.",
+    note: "The controller is thinner and the SQL has a home. Part 2 put a summary line on the dashboard. In the next lesson you look for data typed in by hand.",
   },
 };

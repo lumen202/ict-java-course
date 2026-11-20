@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { requireTeacher } from "@/lib/auth";
 import { weeks, getWeek } from "@/lib/content";
-import { daySteps, stepItem } from "@/lib/lesson-steps";
+import { dayVideos, daySteps, stepItem } from "@/lib/lesson-steps";
 import { createClient } from "@/lib/supabase/server";
 import { getCourseState, currentLesson, releasedDayCount } from "@/lib/release";
 import { studentDisplayNames } from "@/lib/student-names";
@@ -41,7 +41,7 @@ export default async function LessonsPage({ searchParams }: PageProps<"/teacher/
       days: w.video.days.map((d) => ({
         label: d.day,
         focus: d.focus,
-        videos: d.videos.length,
+        videos: dayVideos(d).length,
       })),
     }));
 

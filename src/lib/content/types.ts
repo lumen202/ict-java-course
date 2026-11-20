@@ -720,13 +720,24 @@ export type DayGame = (
   | JsonCheckGame
 ) & { optional?: boolean };
 
-export type DayPlan = {
-  /** "Day 1", "Day 2", … */
-  day: string;
-  /** One line: what this day accomplishes. */
+/**
+ * One lesson: the unit a student works through in about three hours. A
+ * `DayPlan` is the first lesson plus, optionally, a second one — the class day
+ * is six hours and the teacher releases one Day per class day, so a Day that
+ * holds two lessons fills it. Its fields mean exactly what they mean on
+ * `DayPlan`.
+ */
+export type LessonPlan = {
+  /**
+   * The number the lesson is called in its copy (Week 10 numbers its ten lessons across the week, so Day 3 holds Lesson 5 and Lesson 6).
+   * When a Day has two lessons the timeline titles use it ("Lesson 6 · …", "Finish lesson 5"); without it they say "Second lesson" and
+   * "Finish the first lesson".
+   */
+  number?: number;
+  /** One line: what this lesson accomplishes. */
   focus: string;
   /**
-   * Opening playable game before any video — gets the day's core idea into
+   * Opening playable game before any video — gets the lesson's core idea into
    * their hands before the watching starts. Prefer this over a text warmup.
    */
   warmupGame?: DayGame;
@@ -736,19 +747,30 @@ export type DayPlan = {
   videos: VideoAssignment[];
   /**
    * Hands-on blocks after the videos — what stretches a short video block
-   * into a full class session. Prefer `DayGame`s (quests, row-hunts,
-   * battles): one mission at a time beats a wall of steps, especially for
-   * weaker readers. Plain `DayActivity` cards are the fallback for short,
-   * simple tasks.
+   * into a full lesson. Prefer `DayGame`s (quests, row-hunts, battles): one
+   * mission at a time beats a wall of steps, especially for weaker readers.
+   * Plain `DayActivity` cards are the fallback for short, simple tasks.
    */
   activities?: (DayActivity | DayGame)[];
-  /** The day's boss battle, rendered after the activities. */
+  /** The lesson's boss battle, rendered after the activities. */
   game?: DayGame;
   /**
-   * The day's closing task, shown after everything else. On a no-video day
-   * this is the whole lesson.
+   * The lesson's closing task, shown after everything else in the lesson. On a
+   * no-video lesson this is the whole lesson.
    */
   practice: Practice;
+};
+
+export type DayPlan = LessonPlan & {
+  /** "Day 1", "Day 2", … */
+  day: string;
+  /**
+   * An optional second lesson in the same Day. Its steps follow the first
+   * lesson's in the timeline (see `lib/lesson-steps.ts`); the Day still has
+   * ONE turn-in box at the very end, and every activity/game id must be unique
+   * across both lessons because they key the turn-in boxes.
+   */
+  secondLesson?: LessonPlan;
 };
 
 export type Activity = {
