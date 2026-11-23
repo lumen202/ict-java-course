@@ -189,7 +189,7 @@ export const lesson6: DayPlan = {
       id: "checkpoint-rules-on-record",
       title: "🧪 Part 1 · Checkpoint: bad snacks are refused",
       intro:
-        "Each task runs one line in the console of a page of YOUR app (localhost:8080). They send snacks and remove every one of them again, even when your app wrote it. If a line leaves a snack behind, remove it in SQLTools. Before Part 1 your app already refuses these, with the hand-written sentences you wrote in Weeks 8 and 9 (for example  name must not be blank ). The first two tasks check what must stay true whoever refuses (a 400, nothing written, the five keys, the edges), so they pass before and after, and they keep passing in every later lesson. The third task is the one that proves the rules MOVED onto the record: a search of Snack.java. One thing to expect: until Lesson 7, while Spring's own sentence (Validation failed …) answers a refusal, the add-snack checkpoints of Weeks 8 and 9 that read the exact sentence will see Spring's long one instead and say so. That is expected, and Lesson 7 brings the old sentences back.",
+        "Each task runs one line in the console of a page of YOUR app (localhost:8080). They send snacks and remove every one of them again, even when your app wrote it. If a line leaves a snack behind, remove it in SQLTools. Your app already refuses these, with the hand-written sentences from Weeks 8 and 9 (for example  name must not be blank ). The first two tasks check what stays true whoever refuses (a 400, nothing written, the five keys, the edges), so they pass before and after. The third proves the rules MOVED onto the record: a search of Snack.java.",
       tasks: [
         {
           goal: "Open localhost:8080/menu.html, press F12 → Console, and run this line. It sends six bad snacks (a blank name, no name, a name of 51 characters, price 0, price 1001, snack_id 0), checks the menu for them, and removes any that got in. Paste what it copies.",
@@ -202,7 +202,7 @@ export const lesson6: DayPlan = {
             { path: "refusal_has_message", equals: true, message: "The refusal should have a message." },
             { path: "cleaned_up", equals: true, message: "The line couldn't remove its snacks. Remove them in SQLTools with the cleanup statement in your notes." },
           ],
-          hint: "statuses is one status per bad snack, in order. They should all be 400. A 201 means the app wrote that snack; a 500 means it tried and MySQL refused.",
+          hint: "statuses is one status per bad snack, in order. They should all be 400. A 201 means the app wrote that snack; a 500 means it tried and MySQL refused. One thing to expect: until Lesson 7, Spring's own sentence (Validation failed …) answers a refusal, so the Week 8 and 9 add-snack checkpoints that read the exact sentence will see Spring's long one and say so. That is expected: Lesson 7 brings the old sentences back.",
           solution: SNACK_FILE_V6 + "\n\n" + ADD_SIG_NEW_LINE,
           example: EXV.r6Refused,
           explain: "Six different mistakes, one answer: refused, and nothing written.",

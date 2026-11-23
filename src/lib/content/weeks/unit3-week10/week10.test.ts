@@ -1189,3 +1189,66 @@ describe("week 10: exit tickets of one Day", () => {
     }
   });
 });
+
+describe("Lessons 1 to 10: no step is a wall of text", () => {
+  /** Words of prose allowed in one mission or one checkpoint task, code left out. */
+  const WORD_LIMIT = 120;
+  /** Allowed exceptions, by `lesson:block-id#position`, each with its reason. */
+  const EXCEPTIONS: Record<string, string> = {
+    "1:make-your-own#0": "a menu of independent ideas: the student picks one, so no one reads the whole list as a single instruction",
+    "3:make-your-own#0": "a menu of independent ideas: the student picks one, so no one reads the whole list as a single instruction",
+    "4:make-your-own-2#0": "a menu of independent ideas: the student picks one, so no one reads the whole list as a single instruction",
+    "5:make-your-own#0": "a menu of independent ideas: the student picks one, so no one reads the whole list as a single instruction",
+    "6:make-your-own-2#0": "a menu of independent ideas: the student picks one, so no one reads the whole list as a single instruction",
+    "10:make-your-own-2#0": "a menu of independent ideas: the student picks one, so no one reads the whole list as a single instruction",
+  };
+  /** The code a step pastes in: every long string a lab imports (page files, Java, SQL, console lines). */
+  /** Console lines the lessons build by calling a function: the output with the argument the lesson passes. */
+  const builtLines = [C.HANDIN_COMMAND("YOUR_NUMBER"), VC.HANDIN_VALIDATION("YOUR_NUMBER"), VC.GAUNTLET_RUN(V.GAUNTLET_BODIES), VC.GAUNTLET_CHECK(V.GAUNTLET_BODIES)];
+  const codeConstants = [...Object.values(C), ...Object.values(S), ...Object.values(VC), ...Object.values(V), ...builtLines]
+    .filter((v): v is string => typeof v === "string" && v.length > 15)
+    .sort((a, b) => b.length - a.length);
+  /** A paragraph is code when it has several lines, or when it is too short on plain lowercase words to be a sentence. */
+  const isCode = (p: string) => p.trim().includes("\n") || p.split(/\s+/).filter((w) => /^[a-z]{2,}[,.:;)]?$/.test(w)).length < 8;
+  const proseWords = (text: string) => {
+    let rest = text;
+    for (const c of codeConstants) rest = rest.split(c).join("\n\n");
+    return rest.split(/\n\s*\n/).filter((p) => p.trim() && !isCode(p)).join(" ").split(/\s+/).filter(Boolean).length;
+  };
+  const steps = () =>
+    lessons.flatMap((l) =>
+      [l.warmupGame, ...(l.activities ?? []), l.game]
+        .filter(Boolean)
+        .flatMap((b) => {
+          const g = b as unknown as { id: string; intro?: string; steps?: unknown[]; missions?: { task: string }[]; tasks?: { goal: string }[] };
+          return [
+            ...(typeof g.intro === "string" ? [{ key: `${l.n}:${g.id}:intro`, text: g.intro }] : []),
+            ...(g.steps ?? []).flatMap((s, i) => (typeof s === "string" ? [{ key: `${l.n}:${g.id}:steps#${i}`, text: s }] : [])),
+            ...(g.missions ?? []).map((m, i) => ({ key: `${l.n}:${g.id}#${i}`, text: m.task })),
+            ...(g.tasks ?? []).map((t, i) => ({ key: `${l.n}:${g.id}#${i}`, text: t.goal })),
+          ];
+        }),
+    );
+
+  test("the counter sees the steps and can fail: a planted long step is over the limit, its code is not counted", () => {
+    assert.ok(steps().length > 100, "the counter found too few steps");
+    assert.ok(steps().some((st) => st.key.endsWith(":intro")), "the counter found no activity intro");
+    assert.ok(steps().some((st) => /:steps#\d+$/.test(st.key)), "the counter found no activity steps entry");
+    const sentence = "This is a plain sentence of ordinary words that a student reads. ";
+    assert.ok(proseWords(sentence.repeat(14)) > WORD_LIMIT);
+    assert.ok(proseWords(sentence.repeat(3) + "\n\n" + S.API_JS + "\n\n" + sentence.repeat(3)) < WORD_LIMIT);
+    assert.ok(proseWords(`${sentence}\n\nconst a = 1;\nconst b = 2;\nconst c = 3;`) < 20);
+  });
+
+  test(`no mission or checkpoint task has more than ${WORD_LIMIT} words outside its code`, () => {
+    const found = new Set<string>();
+    for (const st of steps()) {
+      const n = proseWords(st.text);
+      if (n > WORD_LIMIT) {
+        found.add(st.key);
+        assert.ok(EXCEPTIONS[st.key], `${st.key} has ${n} words of prose: split it into short steps (one action or one small idea each)`);
+      }
+    }
+    for (const key of Object.keys(EXCEPTIONS)) assert.ok(found.has(key), `${key} is listed as an exception but is not over the limit any more: remove it`);
+  });
+});

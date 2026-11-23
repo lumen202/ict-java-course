@@ -89,8 +89,12 @@ export const lesson10: DayPlan = {
       missions: [
         mission(
           "The audit by search. In VS Code press Ctrl+Shift+F and search the project.\n\n" +
-            "Search for each of these and write the number of results in SnackController.java next to it: HttpStatus.BAD_REQUEST (and look at ApiErrors.java too), isBlank, .length() >, < 1, > 20, > 1000, @Valid (with a space), @Pattern, ResponseStatusException(. Then read the results against what the lessons said: which of them are checks thrown by hand, in which methods, and which methods whose body has rules carry @Valid.\n\nFor the checks (HttpStatus.BAD_REQUEST, isBlank, .length() >, < 1, > 20, > 1000) count only the results inside these methods: addSnack, updateSnack, placeOrder, updateOrder, updateSpecial and listSnacks, and only the checks that carry one of the course's sentences (name must not be blank, name must be at most 50 characters, price must be from 1 to 1000, snack_id must be 1 or more, qty must be from 1 to 20, special_price must be from 1 to 1000, sort must be price or name). Anything in another method (for example a guard in a price-only endpoint you made in a make-your-own idea), and any check of your own in these methods (for example one that compares a special price with the usual price), is yours to keep and is not counted.\n\n" +
-            "Then search the whole static folder for  required,  for  min=  and for  max=.  The one place they should be found is the find box of orders.html (id=\"find-id\"): it stays, because an empty box has no order number to send.",
+            "Search for each of these and write the number of results in SnackController.java next to it: HttpStatus.BAD_REQUEST (and look at ApiErrors.java too), isBlank, .length() >, < 1, > 20, > 1000, @Valid (with a space), @Pattern, ResponseStatusException(.",
+          "Search one term at a time and read the number at the top of the results. If a count surprises you, open the results and read the lines.",
+        ),
+        mission(
+          "Now read the results against what the lessons said. Which of them are checks thrown by hand, in which methods? And which methods whose body has rules carry @Valid?\n\n" +
+            "For the checks (HttpStatus.BAD_REQUEST, isBlank, .length() >, < 1, > 20, > 1000) count only the results inside these methods: addSnack, updateSnack, placeOrder, updateOrder, updateSpecial and listSnacks.",
           "A result inside any method of the list for isBlank, .length() > or < 1 means a hand-written check is still there. A method whose body has rules and no @Valid is the other thing to look for.",
           mc(
             "A search for  < 1  finds a result in SnackController.java. What does it most likely mean?",
@@ -98,6 +102,15 @@ export const lesson10: DayPlan = {
             ["The record has a rule", "MySQL needs it"],
             "A search is cheap proof that something is gone. Look at the line it finds.",
           ),
+        ),
+        mission(
+          "Count only the checks that carry one of the course's sentences: name must not be blank, name must be at most 50 characters, price must be from 1 to 1000, snack_id must be 1 or more, qty must be from 1 to 20, special_price must be from 1 to 1000, sort must be price or name.\n\n" +
+            "Anything in another method (for example a guard in a price-only endpoint you made in a make-your-own idea), and any check of your own in these methods (for example one that compares a special price with the usual price), is yours to keep and is not counted.",
+          "If a result is not one of the course's sentences, leave it out of your count.",
+        ),
+        mission(
+          "Then search the whole static folder for  required,  for  min=  and for  max=.  The one place they should be found is the find box of orders.html (id=\"find-id\"): it stays, because an empty box has no order number to send.",
+          "Anywhere else, a rule is written twice: it belongs on the record, not in the page.",
         ),
         mission(
           "A shop you have never seen. A bakery has a record for a loaf and one address to take a loaf. Make the file, keep your package line as line 1 (it goes next to SnackController.java), and restart:\n\n" +
@@ -125,10 +138,13 @@ export const lesson10: DayPlan = {
           ),
         ),
         mission(
-          "Run them. Open localhost:8080/menu.html, press F12 → Console and run this line. It sends the six requests one after another and prints one line for each:\n\n" +
-            GAUNTLET_RUN(GAUNTLET_BODIES) +
-            "\n\nCompare with your predictions. Write every line where you were wrong, and why.",
+          "Run them. Open localhost:8080/menu.html, press F12 → Console and run this line. It prints one line for each of the six requests:\n\n" +
+            GAUNTLET_RUN(GAUNTLET_BODIES),
           "1 is 201 with the loaf; 2 is 400 slices must be from 1 to 12; 3 is 400 kind must not be blank; 4 is 400 note must be at most 20 characters; slices must be from 1 to 12; 5 is 201 with the note null; 6 is 400 kind must not be blank.",
+        ),
+        mission(
+          "Compare the six lines with your predictions. Write every line where you were wrong, and why.",
+          "If all six match, say which rule you used for each.",
           mc(
             "Request 5 has no note at all and was accepted. Why?",
             "@Size only measures a text that exists: a missing note is null, and @Size accepts null",
@@ -194,7 +210,7 @@ export const lesson10: DayPlan = {
           explain: "Six different mistakes, six sentences, one shape: the whole of Lessons 6 to 9 in one line.",
         },
         {
-          goal: "Paste the audit. Search only the file SnackController.java (Ctrl+Shift+F, 'files to include') for HttpStatus.BAD_REQUEST, @Valid (with a space), @Pattern and isBlank, and paste ONE line of JSON with the four counts: {\"bad_request\":\"N\",\"valid\":\"N\",\"pattern\":\"N\",\"is_blank\":\"N\"}. Replace each \"N\", quotes and all, with the number of results your search shows: for example  \"x\":\"N\"  becomes  \"x\":7  (a number has no quotes). For HttpStatus.BAD_REQUEST and isBlank count only the results inside these methods: addSnack, updateSnack, placeOrder, updateOrder, updateSpecial and listSnacks, and only the checks that carry one of the course's sentences (name must not be blank, name must be at most 50 characters, price must be from 1 to 1000, snack_id must be 1 or more, qty must be from 1 to 20, special_price must be from 1 to 1000, sort must be price or name). Anything in another method (for example a guard in a price-only endpoint you made in a make-your-own idea), and any check of your own in these methods (for example one that compares a special price with the usual price), is yours to keep and is not counted.",
+          goal: "Paste the audit. Search only the file SnackController.java (Ctrl+Shift+F, 'files to include') for HttpStatus.BAD_REQUEST, @Valid (with a space), @Pattern and isBlank, and paste ONE line of JSON with the four counts: {\"bad_request\":\"N\",\"valid\":\"N\",\"pattern\":\"N\",\"is_blank\":\"N\"}. Replace each \"N\", quotes and all, with the number of results your search shows: for example  \"x\":\"N\"  becomes  \"x\":7  (a number has no quotes). For HttpStatus.BAD_REQUEST and isBlank count only the course's own checks (the ones with sentences like name must not be blank or sort must be price or name) inside addSnack, updateSnack, placeOrder, updateOrder, updateSpecial and listSnacks. A guard in another method, or a check of your own (for example comparing a special price with the usual price), is yours to keep and is not counted.",
           checks: [
             { is: "object", message: "This should be one JSON object with four numbers, like the form above." },
             { types: { bad_request: "number", valid: "number", pattern: "number", is_blank: "number" }, message: "Every N must be replaced with the number of results your search shows, written as a number without quotes." },

@@ -158,20 +158,34 @@ export const day2: DayPlan = {
           ),
         ),
         mission(
-          "Move edit-snack.js onto the helper, one block at a time. In each case you REPLACE the old call with the new one, and the checks around it stay. The load call becomes:\n\n" +
-            EDIT_SNACK_JS_LOAD_API +
-            "\n\nSave becomes:\n\n" +
+          "Move edit-snack.js onto the helper, one block at a time. In each case you REPLACE the old call with the new one, and the checks around it stay. The top of the file (the lines that read ?id= and find the page's parts) stays as it was. First, the load call becomes:\n\n" +
+            EDIT_SNACK_JS_LOAD_API,
+          "Save the file. Nothing to test yet: the next three blocks come first.",
+        ),
+        mission(
+          "Save becomes:\n\n" +
             EDIT_SNACK_JS_SAVE_API +
             "\n\nRemove becomes:\n\n" +
             EDIT_SNACK_JS_REMOVE_API +
-            "\n\n(Remove's message still says  Snack N is off the menu.  Those are Week 9's words, and Week 9's checkpoint checks them, so they stay. Remember what Remove really does: it deletes the row for good, which only works for a snack nobody has ordered. Taking a snack off the menu, with the button below, keeps the row.)\n\nand the availability button from Lesson 1 becomes:\n\n" +
+            "\n\nRemove's message still says  Snack N is off the menu.  Those are Week 9's words, and Week 9's checkpoint checks them, so they stay.",
+          "Remember what Remove really does: it deletes the row for good, which only works for a snack nobody has ordered. Taking a snack off the menu, with the button below, keeps the row.",
+        ),
+        mission(
+          "The availability button from Lesson 1 becomes:\n\n" +
             EDIT_SNACK_JS_AVAILABILITY_API +
-            "\n\nThe top of the file (the lines that read ?id= and find the page's parts) stays as it was. Press Ctrl+Shift+R and do by hand what this week's Lesson 1 and Week 9's checkpoints did on this page: Save a new price on Kutsinta and put it back, open ?id=99999, and press Remove on Kutsinta (it is refused). For the availability button use your practice snack and not Kutsinta: run  SELECT * FROM snacks WHERE snack_id = 8000;  first and, if it returns nothing, add it with  " +
+            "\n\nSave the file, then press Ctrl+Shift+R on the edit page.",
+          "If the button does nothing, check the Console (F12) for a red line.",
+        ),
+        mission(
+          "Now do by hand what this week's Lesson 1 and Week 9's checkpoints did on this page. Save a new price on Kutsinta and put it back, open ?id=99999, and press Remove on Kutsinta (it is refused).",
+          "Everything should look exactly as before: Saved: …, Sorry: No snack with id 99999, Sorry: Snack 90 is used by a sale or a special.",
+        ),
+        mission(
+          "For the availability button use your practice snack and not Kutsinta. Run  SELECT * FROM snacks WHERE snack_id = 8000;  first and, if it returns nothing, add it with  " +
             SQL_PRACTICE_SNACK +
-            "  open edit-snack.html?id=8000, press the button twice and read the label each time, then remove the snack with  " +
-            SQL_CLEAN_PRACTICE +
-            "",
-          "Everything should look exactly as before: Saved: …, Sorry: No snack with id 99999, the button's two labels, Sorry: Snack 90 is used by a sale or a special. That is the point of a refactor: nothing a person sees changes. Search edit-snack.js for  fetch(  with Ctrl+F: there must be none.",
+            "\n\nOpen edit-snack.html?id=8000, press the button twice and read the label each time. Then remove the snack with  " +
+            SQL_CLEAN_PRACTICE,
+          "Everything should look exactly as before: the button's two labels. That is the point of a refactor: nothing a person sees changes. Search edit-snack.js for  fetch(  with Ctrl+F: there must be none.",
           mc(
             "How do you know a refactor didn't break anything?",
             "You run the same checks as before, and the answers are the same",

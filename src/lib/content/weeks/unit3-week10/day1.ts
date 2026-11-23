@@ -259,11 +259,11 @@ export const day1: DayPlan = {
       id: "checkpoint-available",
       title: "🧪 Part 1 · Checkpoint: a menu that really hides",
       intro:
-        "Each task runs one line in the console of a page of YOUR app (localhost:8080), prints the answer and copies it; paste it here. Every line makes its own snack (named Check and a number) and removes it again, or changes Kutsinta and puts it back in the same line. If a line leaves a snack behind, remove the leftovers with  " +
+        "Each task runs one line in the console of a page of YOUR app (localhost:8080), prints the answer and copies it; paste it here. Every line makes its own Check snack and removes it again, or changes Kutsinta and puts it back. Last week's app cannot pass any of these. Leftover Check snacks: remove them with  " +
         SQL_CLEAN_CHECKS +
-        "  (nothing points at them, as long as your app is right: if a wrong version of your app ever let a sale be written for a Check snack, run  " +
+        "  If a wrong version of your app ever let a sale be written for one, run  " +
         SQL_CLEAN_CHECK_SALES +
-        "  first, because the foreign key refuses to remove a snack that has a sale). If a mistake of yours takes snacks off the menu, put them back with  UPDATE snacks SET available = TRUE WHERE snack_id > 0;  before going on (a WHERE written on purpose: every snack has a number above 0, so it chooses every row). Last week's app has no such endpoint, so it cannot pass any of these.",
+        "  first: the foreign key refuses to remove a snack that has a sale. If a mistake takes snacks off the menu, put them back with  UPDATE snacks SET available = TRUE WHERE snack_id > 0;  (a WHERE written on purpose: every snack has a number above 0, so it chooses every row).",
       tasks: [
         {
           goal: "Open localhost:8080/menu.html, press F12 → Console, and run this line. It adds a snack, takes it off the menu with PUT, looks at the menu and at the snack by its number, puts it back, and removes it. It also checks every OTHER snack is still on the menu. Paste what it copies.",

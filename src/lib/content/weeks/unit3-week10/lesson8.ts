@@ -207,7 +207,15 @@ export const lesson8: DayPlan = {
         mission(
           "404 and 409. Add the import  import org.springframework.web.server.ResponseStatusException;  and this method to ApiErrors.java:\n\n" +
             ADVICE_REFUSED +
-            "\n\ngetReason() is the sentence you pass as the second part of  new ResponseStatusException(…).  Restart. Nothing a page of yours sees changes, because Spring's own answer for these had the same keys. (An address-bar visit to a missing snack showed Spring's HTML error page before this method; now it shows the same five-key JSON a page gets, because your class answers JSON whatever the browser asks for.) The checkpoint's last-but-one task checks the five keys of eight kinds of refusal at once, and asks the way a browser does for a missing snack. The difference is who builds the body: for these three kinds (a missing thing, a conflict, a refused body or parameter) your class does.",
+            "\n\ngetReason() is the sentence you pass as the second part of  new ResponseStatusException(…).  Restart.",
+          "Nothing a page of yours sees changes, because Spring's own answer for these had the same keys.",
+        ),
+        mission(
+          "One thing does change: visit a missing snack in the address bar, like localhost:8080/api/snacks/99999. Before this method it showed Spring's HTML error page. Now it shows the same five-key JSON a page gets, because your class answers JSON whatever the browser asks for.",
+          "If you still see an HTML page, check that the method is inside the class and that you restarted.",
+        ),
+        mission(
+          "Who builds the body? For these three kinds (a missing thing, a conflict, a refused body or parameter) your class does. The checkpoint's last-but-one task checks the five keys of eight kinds of refusal at once, and asks the way a browser does for a missing snack.",
           "On localhost:8080/menu.html → Console run  fetch(\"/api/snacks/99999\").then(r => r.json()).then(j => Object.keys(j).join(\",\"))  and look at the keys: timestamp, status, error, message, path. Unreadable JSON and a wrong method (DELETE /api/snacks) are still built by Spring, with the same five keys.",
           mc(
             "A student's handler answers  e.getMessage()  instead of  e.getReason().  What does a missing snack say?",
@@ -312,7 +320,7 @@ export const lesson8: DayPlan = {
           explain: "Eight kinds of refusal, five keys, one shape. Nothing here changes what the app answered before: this is the proof that nothing did.",
         },
         {
-          goal: "Prove the rules moved. In VS Code press Ctrl+Shift+F, search only the file SnackController.java (put its name in the 'files to include' box) for each of these, and write the number of results: HttpStatus.BAD_REQUEST, @Valid (with a space after it), @Pattern, '< 1' and '> 20'. For HttpStatus.BAD_REQUEST, '< 1' and '> 20' count only the results inside these methods: addSnack, updateSnack, placeOrder, updateOrder, updateSpecial and listSnacks, and only the checks that carry one of the course's sentences (name must not be blank, name must be at most 50 characters, price must be from 1 to 1000, snack_id must be 1 or more, qty must be from 1 to 20, special_price must be from 1 to 1000, sort must be price or name). Anything in another method (for example a guard in a price-only endpoint you made in a make-your-own idea), and any check of your own in these methods (for example one that compares a special price with the usual price), is yours to keep and is not counted. Then paste ONE line of JSON with your five numbers, in this form: {\"bad_request\":\"N\",\"valid\":\"N\",\"pattern\":\"N\",\"less_than_1\":\"N\",\"greater_than_20\":\"N\"}. Replace each \"N\", quotes and all, with the number of results your search shows: for example  \"x\":\"N\"  becomes  \"x\":7  (a number has no quotes).",
+          goal: "Prove the rules moved. In VS Code press Ctrl+Shift+F and search only the file SnackController.java (put its name in the 'files to include' box). Search for each of these and write the number of results: HttpStatus.BAD_REQUEST, @Valid (with a space after it), @Pattern, '< 1' and '> 20'. For HttpStatus.BAD_REQUEST, '< 1' and '> 20', count only the course's checks in addSnack, updateSnack, placeOrder, updateOrder, updateSpecial and listSnacks, the ones that carry one of these sentences:\n\nname must not be blank\nname must be at most 50 characters\nprice must be from 1 to 1000\nsnack_id must be 1 or more\nqty must be from 1 to 20\nspecial_price must be from 1 to 1000\nsort must be price or name\n\nThen paste ONE line of JSON in this form, replacing each \"N\", quotes and all, with a number (a number has no quotes: for example  \"x\":\"N\"  becomes  \"x\":7):\n\n{\"bad_request\":\"N\",\"valid\":\"N\",\"pattern\":\"N\",\"less_than_1\":\"N\",\"greater_than_20\":\"N\"}",
           checks: [
             { is: "object", message: "This should be one JSON object with five numbers, like the form above." },
             { types: { bad_request: "number", valid: "number", pattern: "number", less_than_1: "number", greater_than_20: "number" }, message: "Every N must be replaced with the number of results your search shows, written as a number without quotes." },
@@ -322,7 +330,7 @@ export const lesson8: DayPlan = {
             { path: "less_than_1", equals: 0, message: "The count of '< 1' does not match your file. Open the results: a comparison like  qty < 1  written by hand is a check a rule should replace." },
             { path: "greater_than_20", equals: 0, message: "The count of '> 20' does not match your file. Open the results: a comparison like  qty > 20  written by hand is a check a rule should replace." },
           ],
-          hint: "Search SnackController.java only (its name in 'files to include'), one term at a time, and read the number of results for each. Look at which methods the @Valid results are on.",
+          hint: "Do not count a check in another method (for example a guard in a price-only endpoint you made in a make-your-own idea), or a check of your own in these methods (for example one that compares a special price with the usual price): those are yours to keep. Search SnackController.java only (its name in 'files to include'), one term at a time, and read the number of results for each. Look at which methods the @Valid results are on.",
           solution: [ADD_SIG_NEW_LINE, UPDATE_SIG_NEW_LINE, PLACE_SIG_NEW_LINE, UPDATE_ORDER_SIG_NEW_LINE, SPECIAL_SIG_NEW_LINE].join("\n") + "\n\n" + SORT_BRANCH_V8 + "\n\n" + SORT_PARAM_V8,
           example: EXV.r8Search,
           previousStage: PREVV.r8Search,
