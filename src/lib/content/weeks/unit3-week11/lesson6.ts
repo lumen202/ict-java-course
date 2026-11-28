@@ -29,6 +29,7 @@ import { lesson6Part2 } from "./lesson6-part2";
 import { EXH, PREVH } from "./captured-handoff";
 import { CHANGE_FIRST_TRY, CHANGE_ROUND_TRIP, STILL_SIGNED_IN } from "./handoff-commands";
 import { mc, mission, paste, bq } from "../unit3-week10/helpers";
+import { codeBlock } from "@/lib/task-text";
 import {
   AUTH_WALL_PASSWORD_BLOCK,
   CHANGE_PASSWORD_IMPORT_LINES,
@@ -219,7 +220,7 @@ export const lesson6: DayPlan = {
         ),
         mission(
           "Compare. After Part 1 your LoginController.java should look like this (line 1 is your own package line; blank lines and the order of the imports do not matter):\n\n" +
-            LOGIN_CONTROLLER_V6,
+            codeBlock(LOGIN_CONTROLLER_V6),
           "Common differences: @Valid missing from changePassword; the three imports forgotten; the method outside the class; setPasswordHash never called (the old word would keep working).",
         ),
         paste(

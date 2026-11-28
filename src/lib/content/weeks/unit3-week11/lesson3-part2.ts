@@ -14,6 +14,7 @@ import type { DayGame } from "../../types";
 import { EXL, PREVL } from "./captured-login";
 import { RELOAD_NOTE, SIGN_IN_PAGES_SOURCE, SIGN_IN_REFUSED_NOTE, STAFF_BAR } from "./login-commands";
 import { mc, mission, paste } from "./helpers";
+import { codeBlock } from "@/lib/task-text";
 import { API_JS_V3, LOGIN_JS_V3, STAFF_BAR_JS_V3 } from "./login-snippets";
 
 /** The three lines Part 2 adds to api.js (inside readAnswer, before the line that checks response.ok). week11.test.ts proves API_JS_V3 contains it. */
@@ -63,7 +64,7 @@ export const lesson3Part2: DayGame[] = [
       ),
       mission(
         "The bar. Make staff-bar.js next to api.js with this code. It asks GET /api/me, writes who you are at the top of the page, and adds a Sign out button:\n\n" +
-          STAFF_BAR_JS_V3 +
+          codeBlock(STAFF_BAR_JS_V3) +
           "\n\nRead it. It uses the same apiGet and apiSend as every page. If nobody is signed in, apiGet gets a 401 and api.js starts sending the person to the sign-in page; the script goes on to its catch, so the bar may show a Sorry line for a moment while the browser leaves.",
         "A page uses it by listing staff-bar.js after api.js and before its own script.",
         mc(
@@ -91,7 +92,7 @@ export const lesson3Part2: DayGame[] = [
       ),
       mission(
         "The rule for next. Replace login.js with this version:\n\n" +
-          LOGIN_JS_V3 +
+          codeBlock(LOGIN_JS_V3) +
           "\n\nRead nextPage(). It trusts next only if it is a page of this site, and that is a short list: a slash, then a page name (lowercase letters, digits and dashes), then .html, and at most a simple query after it, like /orders.html. Anything else is sent to staff.html: an address with a site name in it, a script address, an empty value, or any other way of writing an address. The first line of the handler, event.preventDefault(), is still there: keep it in any version you write yourself. Save. You are signed in and staying on staff.html, so nothing changes on the page yet: the next sign-in uses it.",
         "If sign-in always lands on staff.html, check that the function reads location.search and that the address really has ?next= in it.",
         mc(

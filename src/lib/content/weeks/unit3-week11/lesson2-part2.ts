@@ -11,6 +11,7 @@ import type { DayGame } from "../../types";
 import { EXL, PREVL } from "./captured-login";
 import { LOGIN_PAGE, ME_SIGNED_IN, RELOAD_NOTE, RESTART_NOTE, SESSION_ENDS, SIGN_IN_REFUSED_NOTE } from "./login-commands";
 import { mc, mission, paste } from "./helpers";
+import { codeBlock } from "@/lib/task-text";
 import { LOGIN_CONTROLLER_V2, LOGIN_HTML, LOGIN_JS_V2 } from "./login-snippets";
 
 export const lesson2Part2: DayGame[] = [
@@ -24,9 +25,9 @@ export const lesson2Part2: DayGame[] = [
     missions: [
       mission(
         "The page. In src/main/resources/static make login.html and login.js. Put this in login.html:\n\n" +
-          LOGIN_HTML +
+          codeBlock(LOGIN_HTML) +
           "\n\nand this in login.js:\n\n" +
-          LOGIN_JS_V2 +
+          codeBlock(LOGIN_JS_V2) +
           "\n\nRead login.js. It sends the two boxes to POST /api/login through apiSend, the helper of Week 10. When the answer is good it writes who you are and goes to staff.html. When it is a refusal, api.js turns it into an Error and the page writes Sorry: and the app's sentence. Its first line, event.preventDefault(), stops the browser from sending the form by itself, which would reload the page and throw all of this away.",
         "The order of the script tags matters: api.js first, then login.js. Press Ctrl+Shift+R after saving.",
         mc(
@@ -38,7 +39,7 @@ export const lesson2Part2: DayGame[] = [
       ),
       mission(
         "Try it. Open localhost:8080/login.html. First type owner and a wrong word and press Sign in. Write what the line under the form says. Then type owner and practice-only-1 and press Sign in. Write where the browser goes.",
-        "Read the line under the form after the first try, and watch the address bar after the second. If the address ends in a question mark and the line under the form stays empty, the browser sent the form itself and reloaded the page: login.js needs event.preventDefault() as the first line of its handler, before any await." + SIGN_IN_REFUSED_NOTE,
+        "Read the line under the form after the first try, and watch the address bar after the second. If the address ends in a question mark and the line under the form stays empty, the browser sent the form itself and reloaded the page: login.js needs event.preventDefault() as the first line of its handler, before any await." + SIGN_IN_REFUSED_NOTE.replace("then run this line again.", "then try the sign-in on this page again."),
         mc(
           "What did the wrong word show?",
           "Sorry: and your app's wrong-sign-in sentence (Wrong username or password, unless you reworded it)",
@@ -98,7 +99,7 @@ export const lesson2Part2: DayGame[] = [
       ),
       mission(
         "Sign in again on login.html. Then compare your LoginController.java with this and with your own notes. Nothing in Part 2 changed it:\n\n" +
-          LOGIN_CONTROLLER_V2,
+          codeBlock(LOGIN_CONTROLLER_V2),
         "If /api/me still says 401 after a good sign-in, check that login() calls session.setAttribute.",
       ),
       paste(

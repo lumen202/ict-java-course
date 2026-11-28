@@ -32,6 +32,7 @@ import { lesson8Part2 } from "./lesson8-part2";
 import { EXH2, PREVH2 } from "./captured-handoff";
 import { STARTER_DATA, STARTER_WORD } from "./handoff-commands";
 import { mc, mission, paste, bq } from "../unit3-week10/helpers";
+import { codeBlock } from "@/lib/task-text";
 import {
   HANDOFF_PROPERTIES,
   JAR_RUN_HERE_COMMAND,
@@ -139,9 +140,9 @@ export const lesson8: DayPlan = {
         ),
         mission(
           "The first part makes the schema and says which one to work in. Copy it with the Copy button of its box and paste it into setup.sql (never retype the file: a mistyped letter is hard to see):\n\n" +
-            SETUP_PARTS[0] +
+            codeBlock(SETUP_PARTS[0]) +
             "\n\nThen copy and paste the table the whole app starts from, after a blank line:\n\n" +
-            SETUP_PARTS[1] +
+            codeBlock(SETUP_PARTS[1]) +
             "\n\nThe two lines at the top make the schema only if it is missing and then work inside it.",
           "These are the same columns your Week 8 snacks table has, with the on-the-menu column made in the same statement.",
           mc(
@@ -153,9 +154,9 @@ export const lesson8: DayPlan = {
         ),
         mission(
           "Two tables that point at snacks. Copy and paste them, with a blank line before each:\n\n" +
-            SETUP_PARTS[2] +
+            codeBlock(SETUP_PARTS[2]) +
             "\n\n" +
-            SETUP_PARTS[3] +
+            codeBlock(SETUP_PARTS[3]) +
             "\n\nLook at the line that starts with FOREIGN KEY in each one.",
           "FOREIGN KEY means: this column may only hold a number that a snack really has.",
           mc(
@@ -167,9 +168,9 @@ export const lesson8: DayPlan = {
         ),
         mission(
           "The last two tables. Copy and paste them the same way:\n\n" +
-            SETUP_PARTS[4] +
+            codeBlock(SETUP_PARTS[4]) +
             "\n\n" +
-            SETUP_PARTS[5] +
+            codeBlock(SETUP_PARTS[5]) +
             "\n\nRead the staff table. It has a column for a hash and no column for a word.",
           "It is the same staff table you made in Lesson 1.",
           mc(
@@ -181,7 +182,7 @@ export const lesson8: DayPlan = {
         ),
         mission(
           "Now the starter rows. Copy this with its Copy button and paste it at the end of the file:\n\n" +
-            SETUP_PARTS[6] +
+            codeBlock(SETUP_PARTS[6]) +
             "\n\nThe starter snacks, the canteen's opening hours and the starter account named owner. Its password_hash is the hash of a practice word that is printed in the README of the handoff: change-me-first. It was made by an app like yours.",
           "Paste it; never retype the long hash. One wrong character still leaves a hash of the right length, and then the word change-me-first will not sign in later.",
           mc(
@@ -258,7 +259,7 @@ export const lesson8: DayPlan = {
         ),
         mission(
           "Point the copy at the new database. In the file application.properties of canteen-try, copy this text with its Copy button, paste it into the file, then replace YOUR_MYSQL_USERNAME and YOUR_MYSQL_PASSWORD with your own MySQL user and password (the ones in the file next to your pom.xml). If your MySQL is not on port 3306, use the port that file has. Type your password rather than pasting it; if you do paste it, copy any harmless word afterwards (select a word and press Ctrl+C), so the password is not the newest thing on the clipboard:\n\n" +
-            HANDOFF_PROPERTIES +
+            codeBlock(HANDOFF_PROPERTIES) +
             "\n\nThis folder holds your real MySQL password, so it stays only until you delete it at the start of the next lesson. Never copy that password anywhere else.",
           "The database address ends in /canteen_handoff, the name of the schema setup.sql made. The server.port line says 8081, so this copy can run next to your class copy on 8080.",
           mc(
@@ -353,7 +354,7 @@ export const lesson8: DayPlan = {
           explain: "A schema that did not exist, made by running your file: every table and every starter row came out of it.",
         },
         {
-          goal: "The copy in canteen-try should still be running (its cmd window is open and shows no prompt); if you closed it, start it again with  " + JAR_RUN_HERE_COMMAND + "  in a cmd window opened in canteen-try. Open localhost:8081/login.html, press F12 → Console and run this line. Paste what it copies.",
+          goal: "The copy in canteen-try should still be running (its cmd window is open and shows no prompt). Open localhost:8081/login.html, press F12 → Console and run the line in the box below. Paste what it copies.\n\nOnly if you closed the copy: start it again in a cmd window opened in canteen-try, with this command (use your own jar's name):\n\n" + JAR_RUN_HERE_COMMAND,
           command: STARTER_DATA,
           checks: [
             { is: "object", message: "This should be one small object." },

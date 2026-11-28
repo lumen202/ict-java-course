@@ -68,7 +68,7 @@ describe("week 11, lessons 6 and 7: shape", () => {
     for (const id of ["real-lab-2", "error-clinic-2", "make-your-own-2"]) assert.ok(six.includes(id), `lesson 6: ${id}`);
     for (const id of ["real-lab", "error-clinic", "make-your-own"]) assert.ok(seven.includes(id), `lesson 7: ${id}`);
     for (const ids of [six, seven]) assert.equal(new Set(ids).size, ids.length, "an id repeats");
-    assert.equal(lesson6Part2.length, 2);
+    assert.equal(lesson6Part2.length, 3); // the checkpoint-change-page tidy lab is its own block
     assert.equal(lesson7Part2.length, 3);
   });
 
@@ -1652,7 +1652,7 @@ describe("week 11, lessons 6 to 10: review fixes", () => {
     assert.ok(/copy any harmless word afterwards/.test(JSON.stringify(lesson8)) && /copy any harmless word afterwards/.test(JSON.stringify(lesson9)));
     for (const [plan, id] of [[lesson8, "checkpoint-setup-sql"], [lesson9, "checkpoint-rehearsal"], [lesson10, "checkpoint-hand-in"]] as [DayPlan, string][]) {
       const goal = (blocksB(plan).find((b) => b.id === id) as unknown as JsonCheckGame).tasks.map((x) => x.goal).join("\n");
-      assert.ok(/should still be running \(its cmd window is open and shows no prompt\); if you closed it, start it again with/.test(goal), `${id}: the copy that is still running is told to start again`);
+      assert.ok(/should still be running \(its cmd window is open and shows no prompt\)\.[\s\S]*Only if you closed the copy: start it again/.test(goal), `${id}: the copy that is still running is told to start again`);
     }
     assert.ok(/should still be running \(its cmd window is open and shows no prompt\); if you closed it, start it again with/.test(JSON.stringify(lesson9Part2)));
     // the checkpoint of Part 2 of Lesson 9 starts from a stopped copy, so it says to stop first

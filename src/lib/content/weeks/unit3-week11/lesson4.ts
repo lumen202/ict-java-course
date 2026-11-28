@@ -18,6 +18,7 @@ import { lesson4Part2 } from "./lesson4-part2";
 import { EXL, PREVL } from "./captured-login";
 import { CUSTOMER_ORDERS, RESTART_NOTE, RULES_SIGNED_OUT, SIGN_IN_REFUSED_NOTE } from "./login-commands";
 import { bq, mc, mission, paste } from "./helpers";
+import { codeBlock } from "@/lib/task-text";
 import { AUTH_WALL_V4, AUTH_WALL_V4A } from "./login-snippets";
 
 export const lesson4: DayPlan = {
@@ -83,7 +84,7 @@ export const lesson4: DayPlan = {
         ),
         mission(
           "The first rule. Replace AuthWall.java with this version and restart. It keeps the staff reads walled and adds the simple rule: every method that is not a GET needs a sign-in, except login and logout:\n\n" +
-            AUTH_WALL_V4A +
+            codeBlock(AUTH_WALL_V4A) +
             "\n\nRead whoMay(method, path). It answers a plain word, \"signed in\" or \"anyone\", and preHandle only checks the people who are not allowed to be strangers.",
           "WebConfig stays as it was. Only AuthWall.java changes.",
           mc(
@@ -107,7 +108,7 @@ export const lesson4: DayPlan = {
         ),
         mission(
           "The rule table. Replace AuthWall.java with this version and restart. whoMay now says, path by path and method by method, who may do what:\n\n" +
-            AUTH_WALL_V4,
+            codeBlock(AUTH_WALL_V4),
           "Keep your own package line at the top.",
         ),
         mission(
@@ -178,7 +179,7 @@ export const lesson4: DayPlan = {
         ),
         mission(
           "Compare. After Part 1 your AuthWall.java should look like this (line 1 is your own package line; blank lines and the order of the imports do not matter). WebConfig.java did not change:\n\n" +
-            AUTH_WALL_V4,
+            codeBlock(AUTH_WALL_V4),
           "Common differences: the slash after /api/orders/ missing, a prefix cut short (/api/snack with no s: it still matches every /api/snacks address, but it also catches any other address that begins that way), or the staff reads forgotten.",
         ),
         paste(

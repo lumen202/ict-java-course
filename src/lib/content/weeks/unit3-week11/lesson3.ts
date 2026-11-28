@@ -21,6 +21,7 @@ import { lesson3Part2 } from "./lesson3-part2";
 import { EXL, PREVL } from "./captured-login";
 import { RESTART_NOTE, WALL_SIGNED_OUT, WALL_TRICKS } from "./login-commands";
 import { bq, mc, mission, paste } from "./helpers";
+import { codeBlock } from "@/lib/task-text";
 import { AUTH_WALL_V3, AUTH_WALL_V3A, WEB_CONFIG } from "./login-snippets";
 
 export const lesson3: DayPlan = {
@@ -86,7 +87,7 @@ export const lesson3: DayPlan = {
         ),
         mission(
           "The wall's door. Make WebConfig.java in the same folder as SnackController.java (keep your package line). It tells Spring to run the wall before every /api request:\n\n" +
-            WEB_CONFIG +
+            codeBlock(WEB_CONFIG) +
             "\n\nThe wall does not exist yet, so the app will not start. That is fine: the step called The first wall makes it.",
           "WebConfig lists AuthWall in its constructor. Spring will look for an AuthWall bean.",
           mc(
@@ -98,7 +99,7 @@ export const lesson3: DayPlan = {
         ),
         mission(
           "The first wall. Make AuthWall.java (keep your package line) with this FIRST version, then restart:\n\n" +
-            AUTH_WALL_V3A +
+            codeBlock(AUTH_WALL_V3A) +
             "\n\nRead preHandle(). It runs before the controller. If the address starts with /api/ and nobody is signed in, it throws a 401 with the sentence Sign in first. Otherwise it returns true: carry on.",
           "If the app does not start with 'required a bean of type AuthWall', the class is missing @Component.",
           mc(
@@ -121,7 +122,7 @@ export const lesson3: DayPlan = {
         ),
         mission(
           "The second wall. Replace AuthWall.java with this one and restart. It asks a small question, needsSignIn(path), and only walls what the question says:\n\n" +
-            AUTH_WALL_V3 +
+            codeBlock(AUTH_WALL_V3) +
             "\n\nRun the same line as before. Write the five numbers: staff_snacks_status, summary_status, menu_status, one_snack_status and login_status.",
           "Ask who answers what: the wall says 401. Which other part of the app could answer a request with an empty body?",
           mc(
@@ -155,10 +156,10 @@ export const lesson3: DayPlan = {
         ),
         mission(
           "Compare. After Part 1 your WebConfig.java and AuthWall.java should look like this (line 1 of each is your own package line; blank lines and the order of the imports do not matter). getServletPath() is back in the wall:\n\n" +
-            "// ---- WebConfig.java ----\n\n" +
-            WEB_CONFIG +
-            "\n\n// ---- AuthWall.java ----\n\n" +
-            AUTH_WALL_V3,
+            "WebConfig.java:\n\n" +
+            codeBlock(WEB_CONFIG) +
+            "\n\nAuthWall.java:\n\n" +
+            codeBlock(AUTH_WALL_V3),
           "Common differences: @Component missing, getRequestURI() instead of getServletPath(), or a different list of paths.",
         ),
         paste(

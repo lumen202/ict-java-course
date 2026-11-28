@@ -178,7 +178,7 @@ export const lesson10: DayPlan = {
           ),
         ),
         mission(
-          "Catch a mistake. In AuthWall.java change the word  getServletPath  to  getRequestURI  (the wall now reads the raw address). Stop the app first (the red square in VS Code's bar, or Ctrl+C in its terminal, and Y and Enter if it asks  Terminate batch job (Y/N)?, until the prompt comes back), start your class app the way you have since Lesson 7 (the Run button, or  " + MVNW_RUN_COMMAND + "  in a terminal opened in your project folder; never the jar, which does not see new edits), and run the stranger line again. Write the first_surprise it names. Then change the line back by editing it (never by commenting the wrong one out), stop the app, and start it again the same way.",
+          "Catch a mistake. In AuthWall.java change the word  getServletPath  to  getRequestURI  (the wall now reads the raw address). Stop the app first (the red square in VS Code's bar, or Ctrl+C in its terminal, and Y and Enter if it asks  Terminate batch job (Y/N)?, until the prompt comes back), start your class app the way you have since Lesson 7 (the Run button, or the command below in a terminal opened in your project folder; never the jar, which does not see new edits):\n\n" + MVNW_RUN_COMMAND + "\n\nThen run the stranger line again. Write the first_surprise it names. Then change the line back by editing it (never by commenting the wrong one out), stop the app, and start it again the same way.",
           "The line sends  /api/staff;x=1/snacks  too. A wall that reads the raw address answers 200 to it.",
           mc(
             "Which request exposed the broken wall?",
@@ -350,7 +350,7 @@ export const lesson10: DayPlan = {
       title: "🔍 Audit your own work",
       steps: [
         "Open your class copy and the copy that runs from the jar, and mark each line ✅ or ❌ honestly, by doing it, not from memory. Things that change data use accounts you made, and you remove them afterwards. The lines are in order of Lessons 1 to 10.",
-        "Before the lines that read your ledger: the setup.sql runs of the last lessons may have left a SQLTools connection inside the handoff schema, and SQLTools does not promise which connection runs your next query. In the SQLTools side bar disconnect your ledger connection and connect it again: that starts it fresh on your class database. Then check with  SELECT snack_id, name FROM snacks WHERE snack_id = 90;  that it shows Kutsinta, a snack that only your class ledger has. If it does not, disconnect and connect again.",
+        "Before the lines that read your ledger: the setup.sql runs of the last lessons may have left a SQLTools connection inside the handoff schema, and SQLTools does not promise which connection runs your next query. In the SQLTools side bar disconnect your ledger connection and connect it again: that starts it fresh on your class database. Then run this and check that it shows Kutsinta, a snack that only your class ledger has:\n\nSELECT snack_id, name FROM snacks WHERE snack_id = 90;\n\nIf it does not, disconnect and connect again.",
         "Lesson 1. pom.xml has spring-security-crypto, PasswordConfig gives the app one BCrypt encoder, and the staff table holds only hashes (the first four characters of every hash are the same, and none of them is a word).",
         "Lesson 2. A wrong password and an unknown username get the same 401 sentence, nothing answers a hash, and the session is a cookie the browser sends back by itself.",
         "Lesson 3. One interceptor, registered in a WebMvcConfigurer, refuses with  Sign in first  in the five keys, and it reads getServletPath, so ;x=1 and %73 do not get past it.",
@@ -391,7 +391,7 @@ export const lesson10: DayPlan = {
         "Now look at canteen-work: only canteen-handoff should be left of everything this unit made, and the folder rehearsal should not be in the Recycle Bin either.",
         "One last thing, after the screenshot: remove the handoff database. It holds the stored forms of two words you chose, and the setup.sql in canteen-handoff can build it again whenever someone needs it. In SQLTools run this on its own, in queries.sql and never in setup.sql:\n\n" +
           SQL_DROP_HANDOFF +
-          "\n\nThen disconnect and connect your ledger connection again in the SQLTools side bar: a connection may still be inside the schema you just dropped. Run  SELECT snack_id, name FROM snacks WHERE snack_id = 90;  to check that it shows Kutsinta, a snack that only your class ledger has. Run  SHOW DATABASES;  too: canteen_handoff must not be in the list.",
+          "\n\nThen disconnect and connect your ledger connection again in the SQLTools side bar: a connection may still be inside the schema you just dropped. Run this to check that it shows Kutsinta, a snack that only your class ledger has:\n\nSELECT snack_id, name FROM snacks WHERE snack_id = 90;\n\nThen run this, and check that canteen_handoff is not in the list:\n\nSHOW DATABASES;",
       ],
       proves: "that the copy of the canteen you handed over starts from a jar in a folder, answers from a database made only by setup.sql, shows an account that only you chose, answers a cashier's manager-only request with 403 and a stranger's request with 401, and shows no password: the whole of Unit 3 in one picture.",
     },

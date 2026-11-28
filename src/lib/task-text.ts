@@ -82,13 +82,17 @@ function blockIsCode(text: string): boolean {
  * to different places: a console line, SQL, and a terminal command each run somewhere of their own, so a
  * console line followed by a SELECT gets two boxes. Everything else is "file": the parts of one Java, JS,
  * HTML or README file stay in one box even where a part starts with `document.` or an indented command.
- * A part that is only comments (a `// ---- pom.xml ----` header) has no target of its own: it goes with
- * the code after it.
+ * A part that is only comments, `package` and `import` lines (a `// ---- pom.xml ----` header, a file's
+ * imports) has no target of its own: it goes with the code after it.
  */
-type Target = "console" | "sql" | "shell" | "file" | "comment";
+type Target = "console" | "sql" | "shell" | "file" | "header";
+/** A top-level public Java type: at the start of a line, not indented (a nested `public record` inside a class is indented). */
+const PUBLIC_TYPE = /^public\s+(?:(?:abstract|final|sealed)\s+)*(?:class|record|interface|enum)\s/m;
+/** A comment line that is a file's title: `// ---- name ----` or `-- ---- name ----` (four or more dashes on both sides). */
+const FILE_HEADER = /^\s*(?:\/\/|--)\s*-{4,}\s+\S.*\s-{4,}\s*$/m;
 function codeTarget(part: string): Target {
   const lines = part.split(/\r?\n/);
-  if (lines.every((l) => /^\s*(?:\/\/|--|#|$)/.test(l))) return "comment";
+  if (lines.every((l) => /^\s*(?:\/\/|--|#|(?:package|import)\s[^;]*;\s*$|$)/.test(l))) return "header";
   const first = lines.find((l) => l.trim() !== "" && !/^\s*(?:\/\/|--)/.test(l)) ?? "";
   if (/^\s/.test(first)) return "file"; // indented: a line inside a file (a README's own command)
   // A console line is one line; a `fetch(…)\n  .then(…)` over several lines is a statement inside a .js file.
@@ -99,24 +103,97 @@ function codeTarget(part: string): Target {
   return "file";
 }
 
-export function splitTaskText(text: string): Block[] {
+const FENCE = "```";
+
+/** Marks text as one code box, whatever it looks like: a README of plain-English steps, say. */
+export function codeBlock(text: string): string {
+  if (text.split(/\r?\n/).some((l) => l.trim() === FENCE)) throw new Error("codeBlock: text contains a fence line, which would end the box early");
+  return FENCE + "\n" + text + "\n" + FENCE;
+}
+
+/** The text cut at its fence lines: `fenced` segments are one code block each, verbatim. */
+function splitFences(text: string): { fenced: boolean; text: string }[] {
+  const segments: { fenced: boolean; text: string }[] = [];
+  let current: string[] = [];
+  let inFence = false;
+  const close = () => {
+    segments.push({ fenced: inFence, text: current.join("\n") });
+    current = [];
+  };
+  for (const line of text.split("\n")) {
+    if (line.trim() === FENCE) {
+      close();
+      inFence = !inFence;
+    } else current.push(line);
+  }
+  close(); // an unclosed fence runs to the end of the string
+  return segments;
+}
+
+function splitPlain(text: string): Block[] {
   const parts = text
     .split(/\r?\n(?:[ \t]*\r?\n)+/)
     .filter((p) => p.trim() !== "")
     // Drop leading blank lines only; never touch the first line's own indentation.
     .map((raw) => raw.replace(/^(?:[ \t]*\r?\n)+/, ""));
-  const kinds: Block["kind"][] = parts.map((p) => (blockIsCode(p) ? "code" : "prose"));
-  const targets: (Target | null)[] = parts.map((p, i) => (kinds[i] === "code" ? codeTarget(p) : null));
-  // A comment-only part takes the target of the code right after it (a header names the file below it).
-  for (let i = targets.length - 1; i >= 0; i--) {
-    if (targets[i] === "comment") targets[i] = targets[i + 1] && targets[i + 1] !== "comment" ? targets[i + 1] : "file";
-  }
   const blocks: Block[] = [];
-  parts.forEach((part, i) => {
+  // Header-only parts (`// ---- StaffInfo.java ----`, `import …;` lines) wait here and go with the code after them.
+  let headers: string[] = [];
+  let prevTarget: Target | null = null; // target of the part just before, when it was code
+  const flushHeaders = () => {
+    if (headers.length === 0) return;
     const prev = blocks[blocks.length - 1];
-    if (kinds[i] === "code" && prev?.kind === "code" && targets[i] === targets[i - 1]) prev.text += "\n\n" + part;
-    else blocks.push({ kind: kinds[i], text: part });
-  });
+    if (prev?.kind === "code" && prevTarget === "file") prev.text += "\n\n" + headers.join("\n\n");
+    else blocks.push({ kind: "code", text: headers.join("\n\n") });
+    headers = [];
+    prevTarget = "file";
+  };
+  for (const part of parts) {
+    if (!blockIsCode(part)) {
+      flushHeaders();
+      blocks.push({ kind: "prose", text: part });
+      prevTarget = null;
+      continue;
+    }
+    const target = codeTarget(part);
+    if (target === "header") {
+      headers.push(part);
+      continue;
+    }
+    const prev = blocks[blocks.length - 1];
+    // Java allows one public top-level type per file, so a second one starts a second file (and a second Copy).
+    const secondJavaType = prev !== undefined && PUBLIC_TYPE.test(part) && PUBLIC_TYPE.test(prev.text);
+    // A header that names a file (`// ---- PasswordConfig.java ----`, `-- ---- setup.sql ----`) says a new file starts here.
+    const namedFile = headers.some((h) => FILE_HEADER.test(h));
+    // Terminal commands are run one at a time, so each is its own box.
+    const sameBox = prev?.kind === "code" && prevTarget === target && target !== "shell" && !secondJavaType && !namedFile;
+    const joined = [...headers, part].join("\n\n");
+    if (sameBox) prev.text += "\n\n" + joined;
+    else blocks.push({ kind: "code", text: joined });
+    headers = [];
+    prevTarget = target;
+  }
+  flushHeaders();
   if (!blocks.some((b) => b.kind === "code")) return [{ kind: "prose", text }];
   return blocks;
+}
+
+/**
+ * Splits step text into blocks. A region between two lines that are exactly ``` is one code block,
+ * verbatim, never merged with a neighbour; the rest is classified by the blank-line heuristics above.
+ */
+export function splitTaskText(input: string): Block[] {
+  // A CRLF line ending is not part of the line.
+  const text = input.replace(/\r(?=\n|$)/g, "");
+  if (!text.includes(FENCE)) return splitPlain(text);
+  const blocks: Block[] = [];
+  for (const seg of splitFences(text)) {
+    if (seg.fenced) {
+      if (seg.text !== "") blocks.push({ kind: "code", text: seg.text });
+    } else if (seg.text.trim() !== "") {
+      // The blank lines that sat next to a fence belong to the fence, not to the prose.
+      blocks.push(...splitPlain(seg.text.replace(/^(?:[ \t]*\r?\n)+|(?:\r?\n[ \t]*)+$/g, "")));
+    }
+  }
+  return blocks.length > 0 ? blocks : [{ kind: "prose", text }];
 }

@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import TaskText from "@/components/TaskText";
+import { codeBlock } from "@/lib/task-text";
 import type { QuestGame } from "@/lib/content/types";
 import { shuffledChoices } from "@/lib/game/shuffle";
 import { GameDoor, GameModal, GameModalHeader, GameModalBody } from "@/components/GameModal";
@@ -131,12 +132,10 @@ export function Quest({
           )}
 
           {playing && mission && (
-            <div>
+            <div key={idx}>
               <TaskText text={mission.task} className="text-sm font-medium leading-relaxed" />
               {mission.code && (
-                <pre className="mt-2 overflow-x-auto rounded-xl bg-zinc-900/[0.06] dark:bg-white/10 p-3 font-mono text-xs whitespace-pre-wrap break-words">
-                  {mission.code}
-                </pre>
+                <TaskText text={codeBlock(mission.code)} className="mt-2" />
               )}
 
               {phase === "mission" && mission.check && (

@@ -221,7 +221,7 @@ export const lesson7Part2: DayGame[] = [
         "If Windows still says  Folder In Use,  a window is still open in that folder: close it and try again.",
       ),
       mission(
-        "Delete every copy you made for good: the folder jar-trial (it holds a copy of your real settings), inside-after.zip and the folder inside-after, and inside-before.zip and the folder inside-before too if they are still there (they hold your database password in plain text). Select them and press Shift+Delete, then confirm.",
+        "Delete every copy you made for good. In File Explorer go to canteen-work (address bar: %USERPROFILE%\\canteen-work). Delete the folder jar-trial (it holds a copy of your real settings), inside-after.zip and the folder inside-after, and inside-before.zip and the folder inside-before too if they are still there (they hold your database password in plain text). Select them and press Shift+Delete, then confirm.",
         "Shift+Delete skips the Recycle Bin. If one of them is already gone, skip it.",
       ),
       mission(

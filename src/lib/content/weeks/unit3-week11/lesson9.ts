@@ -26,6 +26,7 @@ import { lesson9Part2 } from "./lesson9-part2";
 import { EXH2, PREVH2 } from "./captured-handoff";
 import { STARTER_DATA, WHO_AM_I_HERE } from "./handoff-commands";
 import { mc, mission, paste, bq } from "../unit3-week10/helpers";
+import { codeBlock } from "@/lib/task-text";
 import {
   FINDSTR_README_JAR,
   FINDSTR_README_STEPS,
@@ -127,7 +128,7 @@ export const lesson9: DayPlan = {
           "If the window will not stop, close it with its X: closing it ends the copy.",
         ),
         mission(
-          "Check your class copy. Make sure your class copy runs on localhost:8080 (start it the way you have since Lesson 7: the Run button, or  " + MVNW_RUN_COMMAND + "  in a terminal opened in your project folder; never the jar, which does not see new edits) and that you are signed in on it (forgot your word? see the step called  Only if you ever forget this word  in Lesson 6): open localhost:8080/staff.html and read the bar.",
+          "Check your class copy. Make sure your class copy runs on localhost:8080 (start it the way you have since Lesson 7: the Run button, or the command below in a terminal opened in your project folder; never the jar, which does not see new edits):\n\n" + MVNW_RUN_COMMAND + "\n\nMake sure you are signed in on it (forgot your word? see the step called  Only if you ever forget this word  in Lesson 6): open localhost:8080/staff.html and read the bar.",
           "If localhost:8080 does not answer, start your class copy as usual. It must be running for the whole lesson.",
           mc(
             "Why delete canteen-try now?",
@@ -149,7 +150,7 @@ export const lesson9: DayPlan = {
           ),
         ),
         mission(
-          "Go back to your class database. If a SQLTools connection was inside the handoff schema, it now has no schema selected, and an everyday query on it would fail with  No database selected.  To be sure your ledger connection is on the class database, disconnect and connect it again in the SQLTools side bar. Then, in queries.sql, run  SELECT snack_id, name FROM snacks WHERE snack_id = 90;  and check that it shows Kutsinta, the snack that only your class ledger has. If it does not, disconnect and connect again and repeat the run.",
+          "Go back to your class database. If a SQLTools connection was inside the handoff schema, it now has no schema selected, and an everyday query on it would fail with  No database selected.  To be sure your ledger connection is on the class database, disconnect and connect it again in the SQLTools side bar. Then, in queries.sql, run this and check that it shows Kutsinta, the snack that only your class ledger has:\n\nSELECT snack_id, name FROM snacks WHERE snack_id = 90;\n\nIf it does not, disconnect and connect again and repeat the run.",
           "The query reads whichever schema the connection is in: Kutsinta tells you it is the class one.",
         ),
         mission(
@@ -168,7 +169,7 @@ export const lesson9: DayPlan = {
         ),
         mission(
           "Do what the README says, step by step, as written. If a step fails, do not fix it with what you know from the lessons. Write down: the step, what you did, what happened. When step 3 of the README asks for your MySQL password, type it into the file; if you paste it, copy any harmless word afterwards, so the password is not the newest thing on the clipboard. For the setup.sql step of the README, use SQLTools as in Lesson 8: the README's mysql command is for a reader without SQLTools. When you reach the java -jar line, write what the terminal says.",
-          "Step 2 of the README means SQLTools: open setup.sql from the rehearsal folder, select all of it first and run it. Then look at the tables: in queries.sql run  " + SQL_HANDOFF_TABLES + "  on its own. After setup.sql your ledger connection may show either schema, so before your everyday queries disconnect and connect it again in the SQLTools side bar, and check with  SELECT snack_id, name FROM snacks WHERE snack_id = 90;  that it shows Kutsinta. Step 3 of the README means your own MySQL user and password in the copy's application.properties, only in the rehearsal folder.",
+          "Step 2 of the README means SQLTools: open setup.sql from the rehearsal folder, select all of it first and run it. Then look at the tables: in queries.sql run this on its own:\n\n" + SQL_HANDOFF_TABLES + "\n\nAfter setup.sql your ledger connection may show either schema, so before your everyday queries disconnect and connect it again in the SQLTools side bar, and check that this shows Kutsinta:\n\nSELECT snack_id, name FROM snacks WHERE snack_id = 90;\n\nStep 3 of the README means your own MySQL user and password in the copy's application.properties, only in the rehearsal folder.",
           mc(
             "What does the terminal say at the java -jar line, and why?",
             "It cannot access the jar file: the terminal was not in the folder with the jar, and the README never said where to open one",
@@ -178,7 +179,7 @@ export const lesson9: DayPlan = {
         ),
         mission(
           "Fix the README. Open README.txt in canteen-handoff (the clean folder) and replace step 1 of the README with this text (copy it with its Copy button and paste it), so that the step says where the terminal must be:\n\n" +
-            README_TERMINAL_STEP +
+            codeBlock(README_TERMINAL_STEP) +
             "\n\nThen copy the fixed README.txt into the rehearsal folder, replacing the old one. If your jar has another name than the one in this text, write your jar's name there, as you did in step 4 of the README.",
           "Only step 1 of the README changes. Keep the numbers of the other steps as they are.",
           mc(
@@ -264,7 +265,7 @@ export const lesson9: DayPlan = {
           explain: "The README now says what the first draft forgot: where the terminal must be.",
         },
         {
-          goal: "The rehearsal copy should still be running (its cmd window is open and shows no prompt); if you closed it, start it again with  " + JAR_RUN_HERE_COMMAND + "  in a cmd window opened in the rehearsal folder. Open localhost:8081/login.html, press F12 → Console and run this line. Paste what it copies.",
+          goal: "The rehearsal copy should still be running (its cmd window is open and shows no prompt). Open localhost:8081/login.html, press F12 → Console and run the line in the box below. Paste what it copies.\n\nOnly if you closed the copy: start it again in a cmd window opened in the rehearsal folder, with this command (use your own jar's name):\n\n" + JAR_RUN_HERE_COMMAND,
           command: STARTER_DATA,
           checks: [
             { is: "object", message: "This should be one small object." },

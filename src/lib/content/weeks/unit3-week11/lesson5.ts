@@ -21,6 +21,7 @@ import { lesson5Part2 } from "./lesson5-part2";
 import { EXL, PREVL } from "./captured-login";
 import { ACCOUNTS_MANAGER, CASHIER_WALL, MAKE_MY_CASHIER, RESTART_NOTE, SIGN_IN_REFUSED_NOTE } from "./login-commands";
 import { bq, mc, mission, paste } from "./helpers";
+import { codeBlock } from "@/lib/task-text";
 import { ACCOUNT_CONTROLLER_V5, AUTH_WALL_V5, SQL_STAFF_DELETE_TWIN, SQL_STAFF_HASH_START, STAFF_REPOSITORY_METHOD_REMOVE } from "./login-snippets";
 
 /** The audit of the lab: six requests with empty bodies, answered as whoever is signed in. Nothing here can write: every body is empty and DELETE names a snack nobody has. */
@@ -104,7 +105,7 @@ export const lesson5: DayPlan = {
         ),
         mission(
           "Roles in the wall. Replace AuthWall.java with this version. whoMay now has three answers, and preHandle gives two refusals: 401 when nobody is signed in, 403 when somebody is but the role is not enough:\n\n" +
-            AUTH_WALL_V5 +
+            codeBlock(AUTH_WALL_V5) +
             "\n\nDo not restart after this file. Two more .java changes follow in the steps called The accounts, part one and The accounts, part two, and the second one ends with a single restart for all of them (every restart signs everybody out, so an extra one only costs you a sign-in).",
           "Keep your own package line at the top when you replace the whole file.",
           mc(
@@ -203,7 +204,7 @@ export const lesson5: DayPlan = {
         ),
         mission(
           "Compare. After Part 1 your AuthWall.java should look like this (line 1 is your own package line; blank lines and the order of the imports do not matter):\n\n" +
-            AUTH_WALL_V5,
+            codeBlock(AUTH_WALL_V5),
           "Common differences: the account path checked after /api/staff/ (so the shorter rule wins and cashiers see the accounts), the accounts rule written so that it matches only the list address and not the address of one account, or the 403 line before the 401 one.",
         ),
         paste(
@@ -363,7 +364,7 @@ export const lesson5: DayPlan = {
         "Everything from Weeks 5 to 10 still works signed in as a manager, and a customer can still read the menu and order with nobody signed in.",
         "No password, no hash and no cookie value is written in my notes.md, my turn-ins or my screenshots, and I know why the practice words in the lessons are only for accounts that are removed afterwards.",
         "My ledger and my staff table have no leftovers: no snack named Check…, no account whose name starts with check (the practice row twin has its own line in this list), my practice cashier is still there only until I finish the hand-in below, and Kutsinta is on the menu at price 10.",
-        "The twin row. In SQLTools, run SELECT username, role FROM school.staff; and look for the row named twin. It was made in Lesson 1, Part 2 from a hash of a printed practice word, and should be gone. If it is still there, run this statement. It has a WHERE, so it removes only that row and never your owner row:\n\n" +
+        "The twin row. In SQLTools, run this and look for the row named twin:\n\nSELECT username, role FROM school.staff;\n\nIt was made in Lesson 1, Part 2 from a hash of a printed practice word, and should be gone. If it is still there, run this statement. It has a WHERE, so it removes only that row and never your owner row:\n\n" +
           SQL_STAFF_DELETE_TWIN,
         "My notes.md has the story of the first login's two mistakes, the first wall's mistake, the first rule table's mistake and this lesson's 401 and 403.",
         "For every ❌: fix it now. Everything you need is in Lessons 1 to 5, and the time is yours.",

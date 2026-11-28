@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import TaskText from "@/components/TaskText";
+import { codeBlock } from "@/lib/task-text";
 import type { JsonCheck as Check, JsonCheckGame } from "@/lib/content/types";
 import { useTurnIn } from "@/lib/game/useTurnIn";
 import { firstJsonFailure, parsePasted } from "@/lib/game/jsonChecks";
@@ -127,7 +128,7 @@ export function JsonCheck({
         <GameModalHeader title={game.title} right={playing ? `Checkpoint ${idx + 1}/${total}` : undefined} />
         <GameModalBody>
           {playing && task && (
-            <div>
+            <div key={idx}>
               <div className="rounded-xl border border-teal-200/80 dark:border-teal-900 bg-teal-50/60 dark:bg-zinc-900/40 p-3">
                 <p className="text-xs font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400">
                   Checkpoint
@@ -144,9 +145,7 @@ export function JsonCheck({
                       Type this into the console (F12 → Console) on a page at localhost:8080 and press Enter. It copies your
                       app&apos;s answer for you: then click the box below and press Ctrl+V.
                     </p>
-                    <pre className="mt-1 overflow-x-auto whitespace-pre-wrap break-all rounded-md bg-zinc-950 px-2 py-1.5 font-mono text-xs text-amber-200">
-                      {task.command}
-                    </pre>
+                    <TaskText text={codeBlock(task.command)} className="mt-1" />
                   </div>
                 )}
               </div>
@@ -217,9 +216,7 @@ export function JsonCheck({
                       <p className="text-xs text-zinc-600 dark:text-zinc-400">
                         Compare this with your code in VS Code, fix yours, restart the app, then open the address again and paste the new answer:
                       </p>
-                      <pre className="mt-1.5 overflow-x-auto rounded-lg bg-zinc-950 p-2.5 font-mono text-xs text-emerald-300">
-                        {task.solution}
-                      </pre>
+                      <TaskText text={task.solution} className="mt-1.5 text-xs" />
                     </div>
                   )}
                 </div>

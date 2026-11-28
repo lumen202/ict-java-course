@@ -16,6 +16,7 @@ import type { DayGame } from "../../types";
 import { EXH, PREVH } from "./captured-handoff";
 import { CHANGE_PAGE_REFUSALS, PAGES_SIGN_OUT } from "./handoff-commands";
 import { mc, mission, paste } from "../unit3-week10/helpers";
+import { codeBlock } from "@/lib/task-text";
 import { CHANGE_PASSWORD_HTML, CHANGE_PASSWORD_JS, CHANGE_PASSWORD_METHOD, SETUP_WORD, SQL_RESET_MANAGER, STAFF_BAR_JS_V6 } from "./login-snippets";
 
 const PAGE_SOLUTION = ["// ---- change-password.html ----", CHANGE_PASSWORD_HTML, "// ---- change-password.js ----", CHANGE_PASSWORD_JS, "// ---- staff-bar.js ----", STAFF_BAR_JS_V6].join("\n\n");
@@ -34,7 +35,7 @@ export const lesson6Part2: DayGame[] = [
     missions: [
       mission(
         "Make the page. In src/main/resources/static make a file named change-password.html with this text:\n\n" +
-          CHANGE_PASSWORD_HTML +
+          codeBlock(CHANGE_PASSWORD_HTML) +
           "\n\nThe two boxes are type=\"password\": the browser shows dots instead of the letters.",
         "The file must sit in the same folder as staff.html. If localhost:8080/change-password.html says 404, it is in the wrong folder or has the wrong name.",
         mc(
@@ -46,7 +47,7 @@ export const lesson6Part2: DayGame[] = [
       ),
       mission(
         "Make its script. In the same folder make change-password.js with this text:\n\n" +
-          CHANGE_PASSWORD_JS +
+          codeBlock(CHANGE_PASSWORD_JS) +
           "\n\nRead it. It sends the two words with the helper from Week 9, writes a sentence when it works, and writes  Sorry:  and the app's own sentence when it does not.",
         "A page that does nothing when you press the button usually has a typo in the script's name in the page, or in an id. Press F12 and read the red line in the Console.",
         mc(
@@ -58,7 +59,7 @@ export const lesson6Part2: DayGame[] = [
       ),
       mission(
         "Give the bar a link. Replace the whole text of staff-bar.js with this (the only change from Lesson 5 is the Change password link):\n\n" +
-          STAFF_BAR_JS_V6 +
+          codeBlock(STAFF_BAR_JS_V6) +
           "\n\nPress Ctrl+Shift+R on staff.html and look at the bar. You are signed in as checkchange, a cashier.",
         "As checkchange the bar reads  Signed in as checkchange (cashier) Change password Sign out.  A manager's bar also has a Staff accounts link, between the name and Change password: a cashier does not see it, because of the manager-only class.",
         mc(
@@ -145,7 +146,7 @@ export const lesson6Part2: DayGame[] = [
     id: "checkpoint-change-page",
     title: "🧪 Part 2 · Checkpoint: the page and the bar",
     intro:
-      "The first line runs on the change page, while you are signed in as checkchange (word check-practice-1), never as your manager. It types made-up WRONG words into the two boxes, presses the button, reads what the page wrote and empties the boxes again. A wrong old word is refused, so no word changes. If your app accepted one, the line stops and tells you that checkchange's word is now check-practice-2. The second line reads the page files as text. When both tasks pass, press Sign out, sign in as the manager (forgot the word? see the step called  Only if you ever forget this word  in this lab), open accounts.html and remove checkchange: it was only for this lesson, so its made-up word must not stay in your table.",
+      "The first line runs on the change page, while you are signed in as checkchange (word check-practice-1), never as your manager. It types made-up WRONG words into the two boxes, presses the button, reads what the page wrote and empties the boxes again. A wrong old word is refused, so no word changes. If your app accepted one, the line stops and tells you that checkchange's word is now check-practice-2. The second line reads the page files as text. When both tasks pass, do the lab called Tidy up after the change page: it removes checkchange, which was only for this lesson.",
     tasks: [
       {
         goal: "Open localhost:8080/change-password.html signed in as checkchange, press F12 → Console, and run this line. Paste what it copies.",
@@ -185,6 +186,24 @@ export const lesson6Part2: DayGame[] = [
         previousStage: PREVH.r6SignOutPages,
         explain: "Every staff page has the bar, the bar signs you out and links to the change page, and the script keeps no word.",
       },
+    ],
+  },
+  {
+    kind: "quest",
+    id: "tidy-after-change-page",
+    inline: true,
+    title: "🧹 Part 2 · Tidy up after the change page",
+    intro:
+      "checkchange was only for this lesson, so its made-up word must not stay in your table. Remove it, and then your manager account is the one you are signed in as.",
+    missions: [
+      mission(
+        "Press Sign out in the bar. Sign in on login.html as the manager, with your own word (forgot it? see the step called  Only if you ever forget this word  in the Part 2 lab above).",
+        "The bar says Signed in as, then your manager name, then (manager).",
+      ),
+      mission(
+        "Open accounts.html and remove checkchange: press its Remove button and confirm. Leave every other account alone.",
+        "The accounts list no longer shows checkchange when it is gone. If the Remove button does nothing, press Ctrl+Shift+R and try again.",
+      ),
     ],
   },
 ];

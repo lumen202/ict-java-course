@@ -19,6 +19,7 @@ import type { DayPlan } from "../../types";
 import { lesson2Part2 } from "./lesson2-part2";
 import { EXL, PREVL } from "./captured-login";
 import { LOGIN_ANSWER_SHAPE, LOGIN_BOTH_SENTENCES, LOGIN_SENTENCES, ME_AND_LOGOUT_SIGNED_OUT, RESTART_NOTE, SIGN_IN_REFUSED_NOTE, SQL_OWNER_ROLE_REPAIR, SQL_OWNER_ROW_LENGTH } from "./login-commands";
+import { codeBlock } from "@/lib/task-text";
 import { bq, mc, mission, paste } from "./helpers";
 import {
   LOGIN_CONTROLLER_V2,
@@ -121,10 +122,10 @@ export const lesson2: DayPlan = {
           ),
         ),
         mission(
-          "Two small records. Make StaffAccount.java and StaffInfo.java in the same folder as SnackController.java (keep your package line as line 1). StaffAccount is a whole row, hash included, and stays inside the app. StaffInfo is what may leave it:\n\n" +
-            STAFF_ACCOUNT_FILE +
-            "\n\n" +
-            STAFF_INFO_FILE,
+          "Two small records. Make StaffAccount.java and StaffInfo.java in the same folder as SnackController.java (keep your package line as line 1). StaffAccount is a whole row, hash included, and stays inside the app. StaffInfo is what may leave it.\n\nIn StaffAccount.java:\n\n" +
+            codeBlock(STAFF_ACCOUNT_FILE) +
+            "\n\nIn StaffInfo.java:\n\n" +
+            codeBlock(STAFF_INFO_FILE),
           "Each file holds one record. The file name must match the record name.",
           mc(
             "Why are there two records for one table row?",
@@ -135,7 +136,7 @@ export const lesson2: DayPlan = {
         ),
         mission(
           "The repository. Make StaffRepository.java (keep your package line) and read it: the same JdbcClient style as your other repositories:\n\n" +
-            STAFF_REPOSITORY_V2 +
+            codeBlock(STAFF_REPOSITORY_V2) +
             "\n\nfind() reads the whole row, hash included, and in this lesson it is used only to check a word. info() and list() read only username and role.",
           "A red JdbcClient or Optional means an import is missing: hover and let VS Code add it.",
           mc(
@@ -147,7 +148,7 @@ export const lesson2: DayPlan = {
         ),
         mission(
           "Who is signed in? Make SignedIn.java. It looks at the request's session, reads the username the session remembers, and asks the table for that person's username and role:\n\n" +
-            SIGNED_IN_FILE +
+            codeBlock(SIGNED_IN_FILE) +
             "\n\nThe session remembers only the username. The role is read from the table on every request, so a role changed in the table counts at once.",
           "getSession(false) means: do not make a session if there is none.",
           mc(
@@ -159,7 +160,7 @@ export const lesson2: DayPlan = {
         ),
         mission(
           "The first sign-in. Make LoginController.java with this FIRST version. It has three methods: login, me and logout. Restart the app:\n\n" +
-            LOGIN_CONTROLLER_V2A +
+            codeBlock(LOGIN_CONTROLLER_V2A) +
             "\n\nRead login(): it looks the username up, checks the word with encoder.matches, and if all is well puts the username in the session.",
           "If the app does not start, read the first lines of the terminal. A missing PasswordConfig says it required a bean of type PasswordEncoder.",
           mc(
@@ -182,7 +183,7 @@ export const lesson2: DayPlan = {
         ),
         mission(
           "The second version. In LoginController.java replace the whole file with this one. One sentence for both mistakes now, and a login that returns the account it found. Restart, and run the line after it. It signs you in as owner (with the practice word of your row) and tells you only the SHAPE of the answer, never the answer:\n\n" +
-            LOGIN_CONTROLLER_V2B +
+            codeBlock(LOGIN_CONTROLLER_V2B) +
             "\n\n" +
             LOGIN_ANSWER_SHAPE,
           "keys lists the names in the answer. Read them slowly: is there any key you would not hand to a stranger? If login_status is 401 here, the sign-in itself was refused: see the step called \"Only if the sign-in refuses the practice word although you typed it right\", then run this line again. If it is 500, the app failed while answering: the usual cause is a missing staff table, made by the step called \"The table\" in Lesson 1; after it, do the step called \"Only if the owner row is missing\" in this lesson.",
@@ -195,7 +196,7 @@ export const lesson2: DayPlan = {
         ),
         mission(
           "The final version. Replace LoginController.java with this one. login() and me() now answer a StaffInfo: a username and a role. Restart, and run the same line again (it signs you in each time). Write the keys it shows now:\n\n" +
-            LOGIN_CONTROLLER_V2,
+            codeBlock(LOGIN_CONTROLLER_V2),
           "If a key is there that you would not hand to a stranger, check that both login() and me() answer StaffInfo.",
           mc(
             "Which three things does the final LoginController do?",
@@ -206,7 +207,7 @@ export const lesson2: DayPlan = {
         ),
         mission(
           "Compare. After Part 1, put your LoginController.java beside this one (line 1 is your own package line; blank lines and the order of the imports do not matter). HashScratchController.java is gone, and the other files you made sit next to SnackController.java. The final controller:\n\n" +
-            LOGIN_CONTROLLER_V2,
+            codeBlock(LOGIN_CONTROLLER_V2),
           "Common differences: login() answers StaffAccount instead of StaffInfo, two different sentences, or a missing http.changeSessionId().",
         ),
         paste(

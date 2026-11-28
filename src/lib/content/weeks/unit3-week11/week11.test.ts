@@ -2052,7 +2052,7 @@ describe("week 11: copy that must be true for every student", () => {
       const at = text.indexOf(c);
       if (at < 0) continue;
       found++;
-      assert.ok(text.slice(Math.max(0, at - 4), at) === "\\n\\n" || at === 0 || text[at - 1] === '"', `a code block is not preceded by a blank line: ${c.slice(0, 40)}`);
+      assert.ok(text.slice(Math.max(0, at - 4), at) === "\\n\\n" || text.slice(Math.max(0, at - 5), at) === "```\\n" /* the fence line of codeBlock */ || at === 0 || text[at - 1] === '"', `a code block is not preceded by a blank line: ${c.slice(0, 40)}`);
     }
     assert.ok(found >= 6, `${found} code blocks found`);
   });

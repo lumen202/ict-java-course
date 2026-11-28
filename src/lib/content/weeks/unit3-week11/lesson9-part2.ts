@@ -52,7 +52,7 @@ export const lesson9Part2: DayGame[] = [
       "A handoff goes wrong in a few ways, and each one says so in the terminal. You break your rehearsal copy six ways, write the first useful words of each message, and put everything back. Work only in the rehearsal folder (these lessons write 8081: if your copy uses another port, use that number). Stop the copy before each edit and start it again after. Never copy a whole message that contains your user name or your password: write only the words the lab names.",
     missions: [
       mission(
-        "The port is taken. The rehearsal copy of Part 1 should still be running (its cmd window is open and shows no prompt); if you closed it, start it again with  " + JAR_RUN_HERE_COMMAND + "  in a cmd window opened in the rehearsal folder. Now open a second terminal in the same folder (File Explorer address bar → cmd → Enter) and run the same command in it:\n\n" +
+        "The port is taken. The rehearsal copy of Part 1 should still be running (its cmd window is open and shows no prompt); if you closed it, start it again with this command, in a cmd window opened in the rehearsal folder:\n\n" + JAR_RUN_HERE_COMMAND + "\n\nNow open a second terminal in the same folder (File Explorer address bar → cmd → Enter) and run the same command in it:\n\n" +
           JAR_RUN_HERE_COMMAND +
           "\n\nWrite the line that comes under the word  Description:  in what it says (the lines above it are a banner and the words APPLICATION FAILED TO START: they are not the one). Then close the second terminal and leave the first one running.",
         "Two programs cannot listen on one port. The second one stops and says which port it wanted.",
@@ -129,7 +129,7 @@ export const lesson9Part2: DayGame[] = [
     id: "checkpoint-breakage",
     title: "🧪 Part 2 · Checkpoint: you can read a failed handoff",
     intro:
-      "The first task runs in the console of a copy whose settings you broke on purpose. It only reads and writes nothing. The line always answers, but if the copy does not answer within half a minute the answer says that the app did not answer in time: the copy's window may be paused by a click inside it, so click its title bar, press Esc, then run the line again. The second is four short texts you found in the terminal. Do not include a user name or a login. When you have pasted both answers, do the lab called Tidy up after the breakage checkpoint.",
+      "The first task runs in the console of a copy whose settings you broke on purpose. It only reads and writes nothing. The line always answers, but if the copy does not answer within a minute the answer says that the app did not answer in time: the copy's window may be paused by a click inside it, so click its title bar, press Esc, then run the line again. The second is four short texts you found in the terminal. Do not include a user name or a login. When you have pasted both answers, do the lab called Tidy up after the breakage checkpoint.",
     tasks: [
       {
         goal: "Stop the rehearsal copy if it is running. Break the settings of the rehearsal as in the lab (add one letter to the end of the database password, or put 3399 in the address), start it, open localhost:8081/login.html, press F12 → Console and run this line. Paste what it copies. Afterwards put your file back.",
@@ -177,7 +177,7 @@ export const lesson9Part2: DayGame[] = [
     missions: [
       mission(
         "Put your file in the rehearsal folder back as it was: the right password, 3306 in the address, and the cookie line. Save it.",
-        "Compare it with the file next to pom.xml in your project: the database lines should match.",
+        "Open the file next to pom.xml in your project: the MySQL user and password lines match it. The address is not the same: in the rehearsal folder it uses the same port as your project's address (normally 3306) and ends in /canteen_handoff, while your project's address ends in /school.",
       ),
       mission(
         "Stop the rehearsal copy. Click its window's title bar and press Ctrl+C.",

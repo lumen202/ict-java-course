@@ -14,6 +14,7 @@
 import type { DayGame } from "../../types";
 import { EXH2, PREVH2 } from "./captured-handoff";
 import { mc, mission, paste } from "../unit3-week10/helpers";
+import { codeBlock } from "@/lib/task-text";
 import {
   FINDSTR_COOKIE_NAME,
   FINDSTR_OTHER_PASSWORDS,
@@ -55,7 +56,11 @@ export const lesson8Part2: DayGame[] = [
       "Part 1 made the database. Part 2 puts together the folder a stranger gets: the jar, a settings template, setup.sql and README.txt. Everything goes into canteen-handoff, in canteen-work. Nothing that holds your real MySQL password or any real sign-in word goes in.",
     missions: [
       mission(
-        "The jar. Copy the jar from your project's target folder into canteen-handoff (the file ending in .jar, not .original). If you changed any file under src since you built it (the pages are in the jar too), build again first with  .\\mvnw.cmd clean package,  but if your class copy (the one that runs from your project, on localhost:8080) is running, stop it first: click the terminal that runs it, press Ctrl+C (if it asks  Terminate batch job (Y/N)?  type Y and press Enter), wait until the prompt comes back, and build. Start your class copy again only when you need it. The copy in canteen-try keeps its own jar and does not need to stop. setup.sql is already in the folder from Part 1.",
+        "Build the jar again only if you changed a file under src since you built it (the pages are in the jar too). If your class copy (the one that runs from your project, on localhost:8080) is running, stop it first: click the terminal that runs it, press Ctrl+C (if it asks  Terminate batch job (Y/N)?  type Y and press Enter) and wait until the prompt comes back. Then, in a terminal opened in your project folder, build with this command:\n\n.\\mvnw.cmd clean package\n\nStart your class copy again only when you need it. The copy in canteen-try keeps its own jar and does not need to stop.",
+        "If you changed nothing since the build of the last lesson, skip this step.",
+      ),
+      mission(
+        "The jar. Copy the jar from your project's target folder into canteen-handoff (the file ending in .jar, not .original). setup.sql is already in the folder from Part 1.",
         "The jar's name is your project's name with a version, for example  " + JAR_NAME + " . Use the name you see.",
         mc(
           "Why does the folder hold the jar and not your project?",
@@ -66,7 +71,7 @@ export const lesson8Part2: DayGame[] = [
       ),
       mission(
         "The settings template. In canteen-handoff make the file application.properties the way you made it in canteen-try: New → Text Document, rename it with the extension showing, and open it in VS Code with File → Open File… (a double-click asks which program to use). Copy this text with its Copy button and paste it, without changing it. Keep the words in capitals: they are placeholders, and the other person replaces them with their own user and password:\n\n" +
-          HANDOFF_PROPERTIES +
+          codeBlock(HANDOFF_PROPERTIES) +
           "\n\nDo not put your own MySQL user or password in this file: this is the file that goes to the other person.",
         "Check the name: it must be application.properties, not application.properties.txt.",
         mc(
@@ -88,7 +93,7 @@ export const lesson8Part2: DayGame[] = [
       ),
       mission(
         "The README. In canteen-handoff make README.txt: copy this first draft with its Copy button and paste it. It is written for a person who was not in your class and has only this folder:\n\n" +
-          README_TXT_A +
+          codeBlock(README_TXT_A) +
           "\n\nRead it as that person. Each step is one thing to do, in order.",
         "Numbered steps beat paragraphs: a person following instructions needs to know where they are. If a step asks for more than one action, split it.",
         mc(
