@@ -114,7 +114,20 @@ function passes(root: unknown, check: JsonCheck): boolean {
   if (check.is !== undefined && typeOf(v) !== check.is) return false;
   if (check.min !== undefined && !(Array.isArray(v) && v.length >= check.min)) return false;
   if (check.exact !== undefined && !(Array.isArray(v) && v.length === check.exact)) return false;
-  if (check.equals !== undefined && v !== check.equals) return false;
+  if (check.equals !== undefined) {
+    const got = check.trim === true && typeof v === "string" ? v.trim() : v;
+    if (got !== check.equals) return false;
+  }
+  if (check.sameAs !== undefined) {
+    const other = at(root, check.sameAs);
+    if (typeof v !== "string" || typeof other !== "string" || v.trim() === "" || v.trim().toLowerCase() !== other.trim().toLowerCase()) return false;
+  }
+  if (check.atLeast !== undefined && !(typeof v === "number" && v >= check.atLeast)) return false;
+  if (check.notEquals !== undefined && v === check.notEquals) return false;
+  if (check.endsWith !== undefined) {
+    // Spaces at the two ends are not part of a name (sameAs ignores them too): "app.jar " still ends in .jar.
+    if (typeof v !== "string" || !v.trim().toLowerCase().endsWith(check.endsWith.toLowerCase())) return false;
+  }
   if (check.contains !== undefined) {
     if (typeof v !== "string" || !v.toLowerCase().includes(check.contains.toLowerCase())) return false;
   }

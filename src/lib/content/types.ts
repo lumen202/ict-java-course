@@ -629,8 +629,18 @@ export type JsonCheck = {
   exact?: number;
   /** The value equals this (numbers and strings compared strictly: 12 is not "12"). */
   equals?: number | string | boolean;
+  /** With `equals` on text: spaces and tabs around the pasted value are ignored (only the two ends: the words inside must still match exactly). Off by default, so no other check is looser. */
+  trim?: boolean;
+  /** The value is text equal (case-insensitive) to the text at this other path of the same answer: two things the student read in two places that must name the same file. */
+  sameAs?: string;
+  /** The value is a number that is at least this (for a count that may be larger when the student added something of their own). */
+  atLeast?: number;
   /** The value is text containing this (case-insensitive). */
   contains?: string;
+  /** The value is text ending with this (case-insensitive, spaces at the two ends ignored): a file name whose end must be right, which a `contains` would also pass for a longer name. */
+  endsWith?: string;
+  /** The value is present and is not this (numbers and strings compared strictly), for a value that must differ from a known wrong one. */
+  notEquals?: number | string | boolean;
   /** Every item of the array (or the object itself) has all these keys. */
   keys?: string[];
   /** Every item of the array (or the object itself) has these keys holding these types. */

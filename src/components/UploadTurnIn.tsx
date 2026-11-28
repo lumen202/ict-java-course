@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import TaskText from "@/components/TaskText";
 import type { UploadTask } from "@/lib/content/types";
 import { createClient } from "@/lib/supabase/client";
 import { downscaleImage } from "@/lib/downscale-image";
@@ -155,7 +156,7 @@ export function UploadTurnIn({
             <span className="shrink-0 font-semibold text-emerald-700 dark:text-emerald-400">
               {i + 1}.
             </span>
-            <span className="whitespace-pre-wrap break-words">{s}</span>
+            <TaskText text={s} className="min-w-0 flex-1" />
           </li>
         ))}
       </ol>

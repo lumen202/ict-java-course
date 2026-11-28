@@ -1,3 +1,4 @@
+import TaskText from "@/components/TaskText";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -256,7 +257,14 @@ export default async function WeekPage({ params, searchParams }: PageProps<"/wee
       optional: s.optional,
       done: item ? existingByItem.has(item) : undefined,
       final: s.kind === "turn-in" || undefined,
-      body: renderStep(s),
+      body: s.lessonStart ? (
+        <>
+          <p className="section-label mb-3 text-emerald-700 dark:text-emerald-400">{s.lessonStart}</p>
+          {renderStep(s)}
+        </>
+      ) : (
+        renderStep(s)
+      ),
     };
   });
 
@@ -482,7 +490,7 @@ function PracticeContent({ practice }: { practice: Practice }) {
       )}
       <ol className="mt-2 list-decimal pl-5 space-y-1.5 text-sm leading-relaxed marker:font-semibold marker:text-emerald-600 dark:marker:text-emerald-400">
         {practice.steps.map((s) => (
-          <li key={s} className="whitespace-pre-wrap break-words">{s}</li>
+          <li key={s}><TaskText text={s} /></li>
         ))}
       </ol>
       {practice.note && (
@@ -506,7 +514,7 @@ function ActivityCard({
       <p className="text-sm font-semibold">{activity.title}</p>
       <ol className="mt-2.5 list-decimal pl-5 space-y-2 text-sm leading-relaxed marker:font-semibold marker:text-sky-600 dark:marker:text-sky-400">
         {activity.steps.map((s) => (
-          <li key={s} className="whitespace-pre-wrap break-words">{s}</li>
+          <li key={s}><TaskText text={s} /></li>
         ))}
       </ol>
       {activity.tip && (

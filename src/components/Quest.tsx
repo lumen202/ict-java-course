@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import TaskText from "@/components/TaskText";
 import type { QuestGame } from "@/lib/content/types";
 import { shuffledChoices } from "@/lib/game/shuffle";
 import { GameDoor, GameModal, GameModalHeader, GameModalBody } from "@/components/GameModal";
@@ -131,7 +132,7 @@ export function Quest({
 
           {playing && mission && (
             <div>
-              <p className="text-sm font-medium leading-relaxed whitespace-pre-wrap break-words">{mission.task}</p>
+              <TaskText text={mission.task} className="text-sm font-medium leading-relaxed" />
               {mission.code && (
                 <pre className="mt-2 overflow-x-auto rounded-xl bg-zinc-900/[0.06] dark:bg-white/10 p-3 font-mono text-xs whitespace-pre-wrap break-words">
                   {mission.code}
@@ -168,9 +169,15 @@ export function Quest({
               {phase === "mission" && mission.hint && (
                 <div className="mt-3">
                   {hintOpen || wrong.size > 0 ? (
-                    <p className="text-sm leading-relaxed whitespace-pre-wrap break-words">
-                      💡 <span className="font-medium">Hint:</span> {mission.hint}
-                    </p>
+                    <TaskText
+                      text={mission.hint}
+                      className="text-sm leading-relaxed"
+                      prefix={
+                        <>
+                          💡 <span className="font-medium">Hint:</span>{" "}
+                        </>
+                      }
+                    />
                   ) : (
                     <button
                       type="button"

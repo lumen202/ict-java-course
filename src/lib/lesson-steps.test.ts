@@ -86,6 +86,20 @@ describe("daySteps", () => {
     assert.ok(closing?.kind === "closing" && closing.lessonLabel === "lesson 6");
   });
 
+  test("lessonStart marks exactly the first step of each lesson on a two-lesson day", () => {
+    const s = daySteps(two);
+    assert.deepEqual(
+      s.filter((x) => x.lessonStart).map((x) => [x.key, x.lessonStart]),
+      [["w1", "First lesson"], ["w2", "Second lesson"]],
+    );
+    const numbered: DayPlan = { ...two, number: 5, secondLesson: { ...two.secondLesson!, number: 6 } };
+    assert.deepEqual(
+      daySteps(numbered).filter((x) => x.lessonStart).map((x) => x.lessonStart),
+      ["Lesson 5", "Lesson 6"],
+    );
+    assert.equal(daySteps(one).filter((x) => x.lessonStart).length, 0);
+  });
+
   test("watch notes (isLast) attach to each lesson's last video", () => {
     const vids = daySteps(two).filter((x) => x.kind === "video");
     assert.deepEqual(

@@ -806,14 +806,14 @@ describe("week 10: day shape", () => {
 });
 
 describe("week 10: it fits into the course", () => {
-  test("it is registered after Week 9, and the roadmap no longer lists it but names Week 11", () => {
+  test("it is registered after Week 9, and the roadmap no longer lists it (Week 11 has shipped too)", () => {
     const slugs = weeks.map((w) => w.slug);
     assert.ok(slugs.indexOf("unit3-week10") > slugs.indexOf("unit3-week9") && slugs.indexOf("unit3-week9") >= 0, "Week 10 must come after Week 9");
     assert.equal(slugs.filter((s) => s === "unit3-week10").length, 1);
     const items = roadmap.flatMap((r) => r.items);
-    assert.ok(items.length >= 2);
+    assert.ok(items.length >= 1);
     for (const item of items) assert.ok(!/^Week 10\b|Weeks 9–10|Weeks? 10 /.test(item), `the roadmap still lists Week 10: ${item}`);
-    assert.ok(items.some((item) => /^Week 11 — Logins and one program you can hand to someone$/.test(item)), "the roadmap should name Week 11");
+    assert.ok(!items.some((item) => /^Week 11\b/.test(item)), "the roadmap still lists Week 11");
     assert.ok(!items.some((item) => /^Weeks 11–12/.test(item)), "the roadmap still lists Weeks 11–12");
   });
 });

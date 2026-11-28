@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import TaskText from "@/components/TaskText";
 import type { WorkbenchSimGame } from "@/lib/content/types";
 import { useTurnIn } from "@/lib/game/useTurnIn";
 import { GameDoor, GameModal, GameModalHeader, GameModalBody } from "@/components/GameModal";
@@ -123,7 +124,7 @@ export function WorkbenchSim({
                 <p className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
                   Your mission
                 </p>
-                <p className="mt-1 text-sm font-medium leading-relaxed whitespace-pre-wrap break-words">{step.task}</p>
+                <TaskText text={step.task} className="mt-1 text-sm font-medium leading-relaxed" />
               </div>
 
               {/* The fake Workbench window */}

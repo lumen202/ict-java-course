@@ -19,7 +19,13 @@ import type {
 // week page decides how to draw it. Adding a kind here means adding a branch
 // there — deliberately, so a new kind can't be silently unrenderable.
 
-export type LessonStep = { key: string; title: string; optional?: boolean } & (
+export type LessonStep = {
+  key: string;
+  title: string;
+  optional?: boolean;
+  /** Set only on the first step of each lesson of a two-lesson day: "Lesson 5", "First lesson"… */
+  lessonStart?: string;
+} & (
   | { kind: "game"; game: DayGame }
   | { kind: "activity"; activity: DayActivity }
   | { kind: "video"; video: VideoAssignment; index: number; isLast: boolean }
@@ -154,7 +160,10 @@ export function daySteps(day: DayPlan): LessonStep[] {
     });
     offset += l.videos.length;
     // on a two-lesson day each lesson's first step says which lesson begins there
-    if (two && own.length > 0) own[0] = { ...own[0], title: `${l.number ? `Lesson ${l.number}` : n === 0 ? "First lesson" : "Second lesson"} · ${own[0].title}` };
+    if (two && own.length > 0) {
+      const start = l.number ? `Lesson ${l.number}` : n === 0 ? "First lesson" : "Second lesson";
+      own[0] = { ...own[0], title: `${start} · ${own[0].title}`, lessonStart: start };
+    }
     steps.push(...own);
   });
 

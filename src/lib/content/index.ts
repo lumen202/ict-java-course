@@ -9,6 +9,7 @@ import { unit3Week7 } from "./weeks/unit3-week7";
 import { unit3Week8 } from "./weeks/unit3-week8";
 import { unit3Week9 } from "./weeks/unit3-week9";
 import { unit3Week10 } from "./weeks/unit3-week10";
+import { unit3Week11 } from "./weeks/unit3-week11";
 
 // Order here = display order on the home page.
 export const weeks: Week[] = [
@@ -22,17 +23,12 @@ export const weeks: Week[] = [
   unit3Week8,
   unit3Week9,
   unit3Week10,
+  unit3Week11,
 ];
 
 // Roadmap shown on the home page for weeks that don't exist yet.
 // When a week is built, remove its entry here and add the real Week above.
 export const roadmap: { unit: string; items: string[] }[] = [
-  {
-    unit: "Unit 3 · REST APIs with Spring Boot",
-    items: [
-      "Week 11 — Logins and one program you can hand to someone",
-    ],
-  },
   {
     unit: "Unit 4 · Final project",
     items: ["Starts December: you propose your own project, then build it"],
